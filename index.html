@@ -4,523 +4,46 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Deep Learning Fisika | Potensial & Energi Potensial Listrik</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root {
-  --navy: #0f172a;
-  --navy-light: #1e293b;
-  --blue: #2563eb;
-  --blue-glow: #3b82f6;
-  --cyan: #06b6d4;
-  --violet: #8b5cf6;
-  --green: #10b981;
-  --orange: #f59e0b;
-  --red: #ef4444;
-  --bg: #f8fafc;
-  --card: #ffffff;
-  --text: #0f172a;
-  --muted: #64748b;
-  --line: #e2e8f0;
-  --shadow-sm: 0 4px 6px -1px rgba(0,0,0,0.05);
-  --shadow-md: 0 10px 25px -5px rgba(15,23,42,0.08);
-}
-
+:root{--navy:#0b1225;--blue:#2563eb;--cyan:#06b6d4;--violet:#7c3aed;--green:#10b981;--orange:#f59e0b;--red:#ef4444;--bg:#f5f7fb;--card:#fff;--text:#172033;--muted:#64748b;--line:#e2e8f0}
 *{box-sizing:border-box;scroll-behavior:smooth}
-
-body {
-  margin: 0;
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.75;
-  -webkit-font-smoothing: antialiased;
-}
-
-/* --- LOADING PAGE --- */
-#loader-screen {
-  position: fixed;
-  inset: 0;
-  background: linear-gradient(135deg, #090d16 0%, #0f172a 60%, #1e1b4b 100%);
-  color: #ffffff;
-  z-index: 99999;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  text-align: center;
-  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.8s;
-}
-
-#loader-screen.fade-out {
-  opacity: 0;
-  visibility: hidden;
-}
-
-.loader-spinner-container {
-  position: relative;
-  width: 90px;
-  height: 90px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 28px;
-}
-
-.loader-ring {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  border: 3px solid rgba(255,255,255,0.08);
-  border-top-color: var(--cyan);
-  border-right-color: var(--blue-glow);
-  border-radius: 50%;
-  animation: spin 1.2s cubic-bezier(0.55, 0.15, 0.45, 0.85) infinite;
-}
-
-.loader-icon {
-  font-size: 2.2rem;
-  filter: drop-shadow(0 0 12px rgba(59,130,246,0.8));
-  animation: pulse 1.5s ease-in-out infinite alternate;
-}
-
-.loader-text {
-  font-size: 1.15rem;
-  font-weight: 600;
-  max-width: 540px;
-  line-height: 1.6;
-  color: #e2e8f0;
-  margin: 0 0 16px 0;
-}
-
-.loader-author {
-  font-size: 0.9rem;
-  color: #94a3b8;
-  background: rgba(255,255,255,0.06);
-  border: 1px solid rgba(255,255,255,0.12);
-  padding: 6px 18px;
-  border-radius: 99px;
-  font-weight: 500;
-}
-
-@keyframes spin { 100% { transform: rotate(360deg); } }
-@keyframes pulse { 0% { transform: scale(0.92); opacity: 0.8; } 100% { transform: scale(1.08); opacity: 1; } }
-
-/* --- HEADER & HERO --- */
-button, input, textarea { font: inherit; }
-button { cursor: pointer; }
-
-header {
-  background: linear-gradient(135deg, #090d16 0%, #0f172a 40%, #1e1b4b 100%);
-  color: white;
-  padding: 64px 7% 52px;
-  position: relative;
-  overflow: hidden;
-  border-bottom: 1px solid rgba(255,255,255,0.08);
-}
-
-header::before {
-  content: "";
-  position: absolute;
-  top: -40%;
-  right: -10%;
-  width: 500px;
-  height: 500px;
-  background: radial-gradient(circle, rgba(59,130,246,0.2) 0%, rgba(0,0,0,0) 70%);
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-header:after {
-  content: "⚡";
-  position: absolute;
-  font-size: 260px;
-  right: 2%;
-  top: -50px;
-  opacity: .04;
-  user-select: none;
-  pointer-events: none;
-}
-
-.wrap { max-width: 1080px; margin: auto; }
-
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  border: 1px solid rgba(255,255,255,0.2);
-  background: rgba(255,255,255,0.08);
-  backdrop-filter: blur(8px);
-  padding: 6px 16px;
-  border-radius: 99px;
-  font-size: .8rem;
-  font-weight: 700;
-  letter-spacing: .05em;
-  text-transform: uppercase;
-  color: #93c5fd;
-}
-
-h1 {
-  font-size: clamp(2.2rem, 5vw, 3.8rem);
-  line-height: 1.15;
-  font-weight: 800;
-  margin: 20px 0 14px;
-  letter-spacing: -0.025em;
-  background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-header p {
-  max-width: 760px;
-  color: #94a3b8;
-  font-size: 1.05rem;
-  margin-bottom: 24px;
-}
-
-.formulaHero {
-  display: inline-block;
-  background: rgba(255,255,255,0.06);
-  border: 1px solid rgba(255,255,255,0.15);
-  backdrop-filter: blur(10px);
-  padding: 12px 22px;
-  border-radius: 16px;
-  font-weight: 700;
-  font-family: 'JetBrains Mono', monospace;
-  color: #38bdf8;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
-}
-
-/* --- NAVIGATION --- */
-nav {
-  position: sticky;
-  top: 0;
-  z-index: 30;
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--line);
-}
-
-.nav {
-  display: flex;
-  gap: 6px;
-  overflow-x: auto;
-  padding: 10px 16px;
-  scrollbar-width: none;
-}
-.nav::-webkit-scrollbar { display: none; }
-
-.nav a {
-  white-space: nowrap;
-  padding: 8px 14px;
-  border-radius: 10px;
-  color: #475569;
-  font-size: .88rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: all .2s;
-}
-
-.nav a:hover {
-  background: #eff6ff;
-  color: var(--blue);
-}
-
-.progress { height: 3px; background: #e2e8f0; }
-.progress>div {
-  height: 100%;
-  width: 0;
-  background: linear-gradient(90deg, var(--cyan), var(--blue), var(--violet));
-  transition: .2s;
-}
-
-/* --- MAIN & CARDS --- */
-main { max-width: 1080px; margin: auto; padding: 36px 16px; }
-section { scroll-margin-top: 80px; margin-bottom: 32px; }
-
-.card {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  padding: 32px;
-  box-shadow: var(--shadow-md);
-  margin-bottom: 24px;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 20px;
-}
-
-.sectionTitle {
-  font-size: 1.75rem;
-  font-weight: 800;
-  margin: 8px 0 6px;
-  letter-spacing: -0.02em;
-}
-
-.muted { color: var(--muted); margin-top: 0; }
-
-.pill {
-  display: inline-block;
-  padding: 4px 12px;
-  border-radius: 99px;
-  background: #eff6ff;
-  color: #2563eb;
-  font-size: .75rem;
-  font-weight: 800;
-  letter-spacing: .04em;
-  text-transform: uppercase;
-  border: 1px solid #dbeafe;
-}
-
-/* --- CALLOUTS & FLOW --- */
-.callout {
-  border-left: 4px solid var(--blue);
-  background: #f0f9ff;
-  color: #0369a1;
-  padding: 18px 20px;
-  border-radius: 0 16px 16px 0;
-  margin: 20px 0;
-  font-size: .98rem;
-}
-.green { border-color: var(--green); background: #ecfdf5; color: #047857; }
-.orange { border-color: var(--orange); background: #fffbeb; color: #b45309; }
-.red { border-color: var(--red); background: #fef2f2; color: #b91c1c; }
-
-.flow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  margin: 24px 0;
-}
-.flow div {
-  padding: 10px 16px;
-  border: 1px solid var(--line);
-  background: #f8fafc;
-  border-radius: 12px;
-  font-weight: 700;
-  font-size: .9rem;
-  color: var(--navy);
-  box-shadow: var(--shadow-sm);
-}
-.flow .arrow {
-  border: 0;
-  background: transparent;
-  color: var(--blue);
-  font-size: 1.2rem;
-  box-shadow: none;
-  padding: 0 4px;
-}
-
-/* --- DIAGRAMS & FORMULAS --- */
-.diagram {
-  background: #f8fafc;
-  border: 1px dashed #cbd5e1;
-  border-radius: 16px;
-  padding: 24px;
-  text-align: center;
-  font-family: 'JetBrains Mono', monospace;
-  overflow-x: auto;
-  color: #334155;
-  font-weight: 500;
-}
-
-.formula {
-  background: var(--navy);
-  color: #38bdf8;
-  border-radius: 16px;
-  padding: 20px;
-  text-align: center;
-  font: 700 1.35rem 'JetBrains Mono', monospace;
-  margin: 20px 0;
-  box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
-  letter-spacing: .02em;
-}
-
-/* --- TABLES --- */
-.tableWrap { overflow-x: auto; margin-top: 16px; border-radius: 14px; border: 1px solid var(--line); }
-table { width: 100%; border-collapse: collapse; text-align: left; }
-th, td { padding: 14px 18px; border-bottom: 1px solid var(--line); }
-th { background: #f1f5f9; font-weight: 700; color: var(--navy); font-size: .9rem; }
-td { font-size: .95rem; }
-tr:last-child td { border-bottom: none; }
-
-/* --- STEPS & QUESTIONS --- */
-.steps { counter-reset: n; display: grid; gap: 12px; }
-.step {
-  counter-increment: n;
-  padding: 16px 20px 16px 56px;
-  background: #f8fafc;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  position: relative;
-  font-size: .95rem;
-}
-.step:before {
-  content: counter(n);
-  position: absolute;
-  left: 16px;
-  top: 16px;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: var(--blue);
-  color: white;
-  font-weight: bold;
-  font-size: .85rem;
-}
-
-.question {
-  padding: 20px;
-  background: #f8fafc;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  margin: 16px 0;
-}
-.question b { display: block; margin-bottom: 10px; color: var(--navy); }
-.question label {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 14px;
-  border-radius: 10px;
-  cursor: pointer;
-  transition: background .2s;
-  font-size: .95rem;
-}
-.question label:hover { background: #eff6ff; }
-.question input[type="radio"] { width: 18px; height: 18px; accent-color: var(--blue); }
-
-/* --- BUTTONS & INPUTS --- */
-.btn {
-  background: var(--blue);
-  color: white;
-  border: 0;
-  padding: 12px 22px;
-  border-radius: 12px;
-  font-weight: 700;
-  font-size: .95rem;
-  transition: all .2s;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
-}
-.btn:hover { background: #1d4ed8; transform: translateY(-1px); }
-.btn.secondary { background: #e2e8f0; color: #1e293b; box-shadow: none; }
-.btn.secondary:hover { background: #cbd5e1; }
-
-.result {
-  font-weight: 800;
-  margin-top: 16px;
-  padding: 12px 18px;
-  border-radius: 10px;
-  background: #f1f5f9;
-  display: inline-block;
-}
-
-/* --- SIMULATION SECTIONS --- */
-.sim {
-  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-  color: white;
-  border-radius: 20px;
-  padding: 24px;
-  margin-top: 16px;
-}
-.simGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; }
-.control {
-  background: rgba(255,255,255,0.06);
-  border: 1px solid rgba(255,255,255,0.12);
-  padding: 20px;
-  border-radius: 16px;
-}
-.control label { display: block; margin-bottom: 8px; font-size: .9rem; color: #cbd5e1; }
-.control label b { color: #fff; }
-input[type=range] {
-  width: 100%;
-  margin-bottom: 16px;
-  accent-color: var(--cyan);
-}
-.readout {
-  font-size: 1.5rem;
-  font-weight: 800;
-  font-family: 'JetBrains Mono', monospace;
-  color: #38bdf8;
-  margin: 6px 0 12px;
-}
-.bar { height: 10px; background: rgba(255,255,255,0.12); border-radius: 99px; overflow: hidden; }
-.bar span {
-  display: block;
-  height: 100%;
-  background: linear-gradient(90deg, #22d3ee, #818cf8);
-  width: 50%;
-  transition: width .2s;
-}
-
-svg { max-width: 100%; height: auto; }
-
-.reflection textarea, .question textarea {
-  width: 100%;
-  min-height: 100px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 14px;
-  resize: vertical;
-  margin-top: 8px;
-  background: #f8fafc;
-}
-.reflection textarea:focus, .question textarea:focus {
-  outline: 2px solid var(--blue);
-  background: #fff;
-}
-
-details {
-  background: #f8fafc;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 12px 16px;
-  margin-top: 10px;
-  font-size: .95rem;
-}
-details summary { cursor: pointer; font-weight: 700; color: var(--navy); }
-details p { margin: 8px 0 0; color: var(--muted); }
-
-/* --- FOOTER --- */
-footer {
-  background: var(--navy);
-  color: #94a3b8;
-  text-align: center;
-  padding: 40px 20px;
-  margin-top: 48px;
-  border-top: 1px solid rgba(255,255,255,0.08);
-}
-footer b { color: #f8fafc; font-size: 1.1rem; }
-footer span { display: block; margin-top: 6px; font-size: .88rem; color: #64748b; }
-
-@media(max-width:768px){
-  .simGrid { grid-template-columns: 1fr; }
-  .card { padding: 22px; }
-  header { padding: 40px 5% 36px; }
-}
+body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+button,input{font:inherit}button{cursor:pointer}
+header{background:linear-gradient(135deg,#08111f,#172554 55%,#312e81);color:white;padding:48px 7% 42px;position:relative;overflow:hidden}
+header:after{content:"⚡";position:absolute;font-size:230px;right:3%;top:-60px;opacity:.07}
+.wrap{max-width:1180px;margin:auto}
+.badge{display:inline-block;border:1px solid #ffffff33;background:#ffffff12;padding:7px 13px;border-radius:99px;font-size:.82rem}
+h1{font-size:clamp(2.1rem,5vw,4.1rem);line-height:1.05;margin:16px 0 12px}
+header p{max-width:800px;color:#dbeafe}
+.formulaHero{display:inline-block;background:#ffffff12;border:1px solid #ffffff20;padding:10px 18px;border-radius:14px;font-weight:700}
+nav{position:sticky;top:0;z-index:30;background:#fffffff2;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;gap:7px;overflow:auto;padding:9px 16px}
+.nav a{white-space:nowrap;padding:8px 12px;border-radius:10px;color:#475569;font-size:.86rem}.nav a:hover{background:#eff6ff;color:var(--blue)}
+.progress{height:4px;background:#e2e8f0}.progress>div{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--blue),var(--violet));transition:.3s}
+main{max-width:1180px;margin:auto;padding:28px 16px}
+section{scroll-margin-top:70px;margin-bottom:26px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:25px;box-shadow:0 10px 30px #0f172a0a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.sectionTitle{font-size:1.9rem;margin:0 0 6px}.muted{color:var(--muted)}
+.pill{display:inline-block;padding:5px 10px;border-radius:99px;background:#eff6ff;color:#1d4ed8;font-size:.78rem;font-weight:700}
+.callout{border-left:5px solid var(--blue);background:#eff6ff;padding:15px 18px;border-radius:0 15px 15px 0;margin:16px 0}.green{border-color:var(--green);background:#ecfdf5}.orange{border-color:var(--orange);background:#fffbeb}.red{border-color:var(--red);background:#fff1f2}
+.flow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:9px;margin:20px 0}.flow div{padding:12px 14px;border:1px solid var(--line);background:#fff;border-radius:13px;font-weight:700}.flow .arrow{border:0;background:transparent;color:var(--blue);font-size:1.4rem}
+.diagram{background:#f8fafc;border:1px dashed #cbd5e1;border-radius:18px;padding:20px;text-align:center;font-family:monospace;overflow:auto}
+.formula{background:var(--navy);color:white;border-radius:17px;padding:17px;text-align:center;font:700 1.35rem Cambria,Georgia,serif;margin:18px 0}
+table{width:100%;border-collapse:collapse}th,td{padding:11px;border-bottom:1px solid var(--line);text-align:left}th{background:#eff6ff}.tableWrap{overflow:auto}
+.steps{counter-reset:n;display:grid;gap:10px}.step{counter-increment:n;padding:13px 15px 13px 52px;background:#f8fafc;border:1px solid var(--line);border-radius:13px;position:relative}.step:before{content:counter(n);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:white;font-weight:bold}
+.question{padding:18px;background:#f8fafc;border-radius:15px;margin:12px 0}.question label{display:block;padding:7px;border-radius:8px}.question label:hover{background:#eaf2ff}
+.btn{background:var(--blue);color:white;border:0;padding:11px 17px;border-radius:12px;font-weight:700}.btn.secondary{background:#e2e8f0;color:#172033}.btn.green{background:var(--green);color:white}
+.result{font-weight:800;margin-top:12px}
+.sim{background:linear-gradient(135deg,#0f172a,#172554);color:white;border-radius:20px;padding:20px}
+.simGrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.control{background:#ffffff12;border:1px solid #ffffff1c;padding:15px;border-radius:14px}
+input[type=range]{width:100%}.readout{font-size:1.4rem;font-weight:800}.bar{height:13px;background:#ffffff18;border-radius:99px;overflow:hidden}.bar span{display:block;height:100%;background:linear-gradient(90deg,#22d3ee,#818cf8);width:50%}
+svg{max-width:100%;height:auto}.reflection textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:13px;padding:12px;resize:vertical}
+footer{background:var(--navy);color:#cbd5e1;text-align:center;padding:35px 15px;margin-top:30px}
+@media(max-width:700px){.simGrid{grid-template-columns:1fr}.card{padding:20px}}
 </style>
 </head>
 <body>
-
-<!-- LOADING SCREEN -->
-<div id="loader-screen">
-  <div class="loader-spinner-container">
-    <div class="loader-ring"></div>
-    <div class="loader-icon">⚡</div>
-  </div>
-  <h2 class="loader-text">Bahan ajar Fisika materi Potensial Listrik & Energi Potensial Listrik.</h2>
-  <div class="loader-author">Desain by : Fredynandus Takalamingan, S.Si</div>
-</div>
 
 <header>
 <div class="wrap">
@@ -532,12 +55,11 @@ footer span { display: block; margin-top: 6px; font-size: .88rem; color: #64748b
 </header>
 
 <nav><div class="nav wrap">
-<a href="#orientasi">Orientasi</a><a href="#diagnostik">Diagnostik</a><a href="#fenomena">Fenomena</a><a href="#eksplorasi">Eksplorasi</a><a href="#konsep">Konsep Inti</a><a href="#simulasi">Simulasi 1</a><a href="#superposisi">Superposisi</a><a href="#konduktor">Konduktor</a><a href="#aplikasi">Aplikasi</a><a href="#hots">HOTS</a><a href="#refleksi">Refleksi</a><a href="#asesmen">Asesmen</a>
+<a href="#orientasi">Orientasi</a><a href="#diagnostik">Diagnostik</a><a href="#fenomena">Fenomena</a><a href="#eksplorasi">Eksplorasi</a><a href="#konsep">Konsep</a><a href="#simulasi">Simulasi</a><a href="#aplikasi">Aplikasi</a><a href="#hots">HOTS</a><a href="#refleksi">Refleksi</a><a href="#asesmen">Asesmen</a>
 </div><div class="progress"><div id="progressBar"></div></div></nav>
 
 <main>
 
-<!-- SECTION 1: ORIENTASI -->
 <section id="orientasi">
 <div class="card">
 <span class="pill">TAHAP 1 • MENGALAMI</span>
@@ -549,12 +71,11 @@ footer span { display: block; margin-top: 6px; font-size: .88rem; color: #64748b
 </div>
 </section>
 
-<!-- SECTION 2: DIAGNOSTIK -->
 <section id="diagnostik">
 <div class="card">
 <span class="pill">TAHAP 1 • AKTIVASI PENGETAHUAN</span>
 <h2 class="sectionTitle">🧠 Sebelum Belajar, Apa yang Kamu Pikirkan?</h2>
-<p class="muted">Jawab berdasarkan pemahaman awal. Tidak apa-apa jika belum yakin.</p>
+<p>Jawab berdasarkan pemahaman awal. Tidak apa-apa jika belum yakin.</p>
 <div class="question"><b>1. Menurutmu, 9 V pada baterai menunjukkan...</b>
 <label><input type="radio" name="d1" value="a"> A. Arus listrik 9 ampere</label>
 <label><input type="radio" name="d1" value="b"> B. Beda potensial 9 volt</label>
@@ -563,11 +84,10 @@ footer span { display: block; margin-top: 6px; font-size: .88rem; color: #64748b
 <label><input type="radio" name="d2" value="a"> A. Bertambah</label>
 <label><input type="radio" name="d2" value="b"> B. Berkurang</label>
 <label><input type="radio" name="d2" value="c"> C. Selalu tetap</label></div>
-<button class="btn" onclick="diagnostik()">Lihat Umpan Balik</button><div id="diagResult" class="result" style="display:none;"></div>
+<button class="btn" onclick="diagnostik()">Lihat Umpan Balik</button><div id="diagResult" class="result"></div>
 </div>
 </section>
 
-<!-- SECTION 3: FENOMENA -->
 <section id="fenomena">
 <div class="card">
 <span class="pill">TAHAP 1 • MENGALAMI</span>
@@ -589,7 +109,6 @@ footer span { display: block; margin-top: 6px; font-size: .88rem; color: #64748b
 </div>
 </section>
 
-<!-- SECTION 4: EKSPLORASI -->
 <section id="eksplorasi">
 <div class="card">
 <span class="pill">TAHAP 2 • MEMAHAMI</span>
@@ -615,168 +134,63 @@ footer span { display: block; margin-top: 6px; font-size: .88rem; color: #64748b
 </div>
 </section>
 
-<!-- SECTION 5: KONSEP INTI (DETAIL SANGAT LENGKAP) -->
 <section id="konsep">
 <div class="card">
 <span class="pill">TAHAP 2 • MEMBANGUN KONSEP</span>
-<h2 class="sectionTitle">📘 Konsep Inti (Penjelasan Detail)</h2>
-
-<h3>1. Energi Potensial Listrik (E<sub>p</sub>)</h3>
-<p>Energi potensial listrik adalah energi yang dimiliki oleh muatan uji $q$ akibat posisinya di dalam medan listrik yang dihasilkan oleh muatan sumber $Q$. Usaha ($W$) yang diperlukan untuk memindahkan muatan dari titik tak terhingga ke titik tertentu berjarak $r$ didefinisikan sebagai:</p>
-<div class="formula">E<sub>p</sub> = k · q<sub>1</sub> · q<sub>2</sub> / r</div>
-<p><b>Catatan Penting Skalar:</b> Karena energi adalah besaran skalar, tanda muatan (+ atau -) <b>WAJIB dimasukkan</b> dalam perhitungan matematis!</p>
-
-<h3>2. Potensial Listrik (V)</h3>
-<p>Potensial listrik didefinisikan sebagai Energi Potensial Listrik per satuan muatan uji $q$. Sifatnya adalah karakteristik dari lokasi/titik tertentu dalam ruang medan listrik:</p>
-<div class="formula">V = E<sub>p</sub> / q &nbsp; ⟹ &nbsp; V = k · Q / r</div>
-<p>Satuan SI untuk potensial listrik adalah <b>Volt (V)</b>, di mana <b>1 Volt = 1 Joule/Coulomb</b>.</p>
-
-<h3>3. Usaha Listrik dan Beda Potensial (ΔV)</h3>
-<p>Usaha ($W_{A \to B}$) yang dilakukan oleh gaya luar untuk memindahkan muatan $q$ dari titik A ke titik B berhubungan langsung dengan perubahan energi potensial atau beda potensial:</p>
-<div class="formula">W<sub>A→B</sub> = ΔE<sub>p</sub> = q · (V<sub>B</sub> - V<sub>A</sub>) = q · ΔV</div>
-
-<h3>4. Hubungan Potensial dan Medan Listrik Homogen</h3>
-<p>Dalam medan listrik homogen $E$ (seperti pada dua pelat sejajar bermuatan), hubungan beda potensial $V$ dan jarak pelat $d$ adalah:</p>
-<div class="formula">V = E · d</div>
-
-<div class="callout green"><b>Kalimat kunci:</b> Potensial listrik menjelaskan “kemampuan ruang memberikan energi per Coulomb (Joule/C)”, sedangkan energi potensial menjelaskan “total energi nyata yang tersimpan pada muatan tertentu (Joule)”.</div>
+<h2 class="sectionTitle">📘 Konsep Inti</h2>
+<h3>1. Energi Potensial Listrik</h3>
+<p>Energi potensial listrik adalah energi yang dimiliki muatan karena kedudukannya terhadap muatan listrik lain.</p>
+<div class="formula">E<sub>p</sub> = k q<sub>1</sub>q<sub>2</sub> / r</div>
+<h3>2. Potensial Listrik</h3>
+<p>Potensial listrik adalah energi potensial listrik per satuan muatan.</p>
+<div class="formula">V = E<sub>p</sub> / q</div>
+<h3>3. Potensial oleh Muatan Titik</h3>
+<div class="formula">V = kQ / r</div>
+<h3>4. Hubungan Keduanya</h3>
+<div class="formula">E<sub>p</sub> = qV</div>
+<div class="callout green"><b>Kalimat kunci:</b> Potensial listrik menjelaskan “energi per Coulomb”, sedangkan energi potensial menjelaskan “energi yang dimiliki muatan”.</div>
 </div>
 
 <div class="card">
-<h3>📊 Perbandingan Komprehensif Besaran Listrik</h3>
+<h3>📊 Perbandingan</h3>
 <div class="tableWrap"><table>
-<tr><th>Besaran</th><th>Jenis Besaran</th><th>Makna Fisis</th><th>Rumus Utama</th><th>Satuan</th></tr>
-<tr><td>Potensial listrik (V)</td><td>Skalar</td><td>Energi potensial per satuan muatan di suatu titik</td><td>V = kQ/r</td><td>Volt (J/C)</td></tr>
-<tr><td>Energi potensial (E<sub>p</sub>)</td><td>Skalar</td><td>Energi tersimpan akibat posisi interaksi muatan</td><td>E<sub>p</sub> = qV = kq₁q₂/r</td><td>Joule (J)</td></tr>
-<tr><td>Beda potensial (ΔV)</td><td>Skalar</td><td>Beda potensial antara dua lokasi berbeda</td><td>ΔV = V<sub>B</sub> - V<sub>A</sub></td><td>Volt (V)</td></tr>
-<tr><td>Medan Listrik (E)</td><td><b>Vektor</b></td><td>Gaya listrik per satuan muatan uji</td><td>E = kQ/r²</td><td>N/C atau V/m</td></tr>
+<tr><th>Besaran</th><th>Makna</th><th>Rumus utama</th><th>Satuan</th></tr>
+<tr><td>Potensial listrik (V)</td><td>Energi per satuan muatan</td><td>V = Ep/q</td><td>Volt</td></tr>
+<tr><td>Energi potensial (Ep)</td><td>Energi akibat posisi muatan</td><td>Ep = qV</td><td>Joule</td></tr>
+<tr><td>Beda potensial (ΔV)</td><td>Perbedaan potensial dua titik</td><td>ΔV = VB − VA</td><td>Volt</td></tr>
 </table></div>
 </div>
 </section>
 
-<!-- SECTION 6: SIMULASI 1 (EKSPLORASI TUNGGAL) -->
 <section id="simulasi">
 <div class="card">
-<span class="pill">TAHAP 2 • SIMULASI INTERAKTIF 1</span>
-<h2 class="sectionTitle">🎛️ Simulasi 1: Pengaruh Muatan & Jarak terhadap V & E<sub>p</sub></h2>
-<p>Geser nilai muatan sumber ($Q$) dan jarak ($r$). Amati pengaruhnya secara nyata terhadap Grafik dan Nilai Potensial!</p>
+<span class="pill">TAHAP 2 • EKSPLORASI INTERAKTIF</span>
+<h2 class="sectionTitle">🎛️ Simulasi: Apa yang Terjadi Jika Jarak Diubah?</h2>
+<p>Geser jarak. Perhatikan bagaimana potensial listrik berubah. Sebelum melihat hasil, <b>buat prediksi</b>: jika jarak diperbesar, apakah potensial naik atau turun?</p>
 <div class="sim">
 <div class="simGrid">
 <div class="control">
-<label>Muatan Sumber Q: <b><span id="qVal">4</span> μC</b></label>
-<input id="qRange" type="range" min="-10" max="10" value="4" step="1">
-<label>Muatan Uji q: <b><span id="qTestVal">2</span> μC</b></label>
-<input id="qTestRange" type="range" min="1" max="5" value="2" step="1">
-<label>Jarak r: <b><span id="rVal">2.0</span> m</b></label>
-<input id="rRange" type="range" min="0.5" max="10" step="0.5" value="2">
-<p style="margin: 12px 0 0 0; color: #cbd5e1; font-size: 0.85rem;">Hasil Perhitungan Real-Time:</p>
-<div class="readout">V = <span id="vVal">18.000</span> V</div>
-<div class="readout" style="color:#10b981;">E<sub>p</sub> = <span id="epVal">0.036</span> J</div>
+<label>Muatan sumber Q: <b><span id="qVal">4</span> μC</b></label>
+<input id="qRange" type="range" min="1" max="10" value="4">
+<label>Jarak r: <b><span id="rVal">2</span> m</b></label>
+<input id="rRange" type="range" min="1" max="10" step=".5" value="2">
+<p>Potensial listrik:</p><div class="readout"><span id="vVal">18.000</span> V</div>
 <div class="bar"><span id="bar"></span></div>
 </div>
 <div>
-<svg viewBox="0 0 600 200" id="simSvg">
-<line x1="50" y1="100" x2="550" y2="100" stroke="#475569" stroke-width="2" stroke-dasharray="6 6"/>
-<circle id="sourceCharge" cx="100" cy="100" r="35" fill="#ef4444"/>
-<text id="sourceText" x="100" y="107" text-anchor="middle" fill="white" font-size="18" font-weight="bold">+Q</text>
-
-<circle id="testPoint" cx="280" cy="100" r="16" fill="#22d3ee"/>
-<text id="testText" x="280" y="75" text-anchor="middle" fill="white" font-size="14">q (P)</text>
-<line id="distLine" x1="100" y1="140" x2="280" y2="140" stroke="#38bdf8" stroke-width="3"/>
-<text id="distText" x="190" y="165" text-anchor="middle" fill="#38bdf8" font-size="14">r = 2.0 m</text>
+<svg viewBox="0 0 600 180">
+<circle cx="90" cy="90" r="42" fill="#ef4444"/><text x="90" y="98" text-anchor="middle" fill="white" font-size="25" font-weight="bold">+Q</text>
+<line x1="135" y1="90" x2="510" y2="90" stroke="#94a3b8" stroke-width="4" stroke-dasharray="8 8"/>
+<circle id="point" cx="190" cy="90" r="18" fill="#22d3ee"/><text id="pText" x="190" y="65" text-anchor="middle" fill="white" font-size="16">P</text>
+<text x="300" y="125" text-anchor="middle" fill="#cbd5e1" font-size="18">jarak r</text>
 </svg>
-<p id="simExplain" style="text-align: center; color: #cbd5e1; font-size: 0.9rem; margin-top: 10px;">Titik P berada di sekitar muatan.</p>
+<p id="simExplain">Semakin dekat titik P ke muatan sumber, potensial semakin besar.</p>
 </div>
 </div>
 </div>
 </div>
 </section>
 
-<!-- SECTION 7: SIMULASI 2 (SUPERPOSISI MUATAN BANYAK) -->
-<section id="superposisi">
-<div class="card">
-<span class="pill">MATERI TAMBAHAN & SIMULASI 2</span>
-<h2 class="sectionTitle">⚡ Superposisi Potensial Listrik (Sistem Banyak Muatan)</h2>
-<p>Potensial listrik adalah besaran <b>skalar</b>. Oleh karena itu, potensial total di suatu titik akibat banyak muatan sumber merupakan <b>penjumlahan aljabar biasa</b> (dengan memperhitungkan tanda muatan + / -):</p>
-<div class="formula">V<sub>total</sub> = V<sub>1</sub> + V<sub>2</sub> + V<sub>3</sub> + ... = k ∑ (Q<sub>i</sub> / r<sub>i</sub>)</div>
-
-<div class="sim">
-<h3 style="color:#fff; margin-top:0;">🎛️ Simulasi Interaktif 2: Potensial Gabungan 2 Muatan</h3>
-<div class="simGrid">
-<div class="control">
-<label>Muatan Q<sub>1</sub>: <b><span id="q1Val">5</span> μC</b></label>
-<input id="q1Range" type="range" min="-10" max="10" value="5" step="1">
-<label>Muatan Q<sub>2</sub>: <b><span id="q2Val">-5</span> μC</b></label>
-<input id="q2Range" type="range" min="-10" max="10" value="-5" step="1">
-<div class="readout" style="color:#e2e8f0; font-size:1.2rem; margin-top:15px;">
-  V<sub>1</sub> = <span id="v1Val">0</span> V<br>
-  V<sub>2</sub> = <span id="v2Val">0</span> V<br>
-  <span style="color:#38bdf8;">V<sub>Total</sub> = <span id="vTotVal">0</span> V</span>
-</div>
-</div>
-<div>
-<svg viewBox="0 0 500 200">
-<!-- Q1 -->
-<circle id="q1Circle" cx="80" cy="100" r="30" fill="#ef4444"/>
-<text id="q1Text" x="80" y="106" text-anchor="middle" fill="white" font-weight="bold">Q1</text>
-<!-- Q2 -->
-<circle id="q2Circle" cx="420" cy="100" r="30" fill="#2563eb"/>
-<text id="q2Text" x="420" y="106" text-anchor="middle" fill="white" font-weight="bold">Q2</text>
-<!-- Point P -->
-<circle cx="250" cy="100" r="14" fill="#10b981"/>
-<text x="250" y="75" text-anchor="middle" fill="#10b981" font-weight="bold" font-size="16">Titik P (Tengah)</text>
-<!-- Lines -->
-<line x1="80" y1="100" x2="250" y2="100" stroke="#ef4444" stroke-width="2" stroke-dasharray="4"/>
-<line x1="250" y1="100" x2="420" y2="100" stroke="#2563eb" stroke-width="2" stroke-dasharray="4"/>
-</svg>
-<p style="text-align:center; font-size:0.88rem; color:#cbd5e1;">Titik P berjarak sama (2 meter) dari Q<sub>1</sub> dan Q<sub>2</sub>.</p>
-</div>
-</div>
-</div>
-</div>
-</section>
-
-<!-- SECTION 8: SIMULASI 3 (BOLA KONDUKTOR BERMUATAN) -->
-<section id="konduktor">
-<div class="card">
-<span class="pill">MATERI TAMBAHAN & SIMULASI 3</span>
-<h2 class="sectionTitle">🔮 Potensial pada Bola Konduktor Bermuatan</h2>
-<p>Pada konduktor berongga dengan jari-jari $R$ dan muatan total $Q$, seluruh muatan tersebar di **permukaan luar**. Sifat potensial listriknya unik:</p>
-<ul>
-  <li><b>Di Dalam Bola ($r < R$):</b> Medan listrik $E = 0$, sehingga potensial di dalam bola SAMA DENGAN potensial di permukaan. $V = kQ/R$ (Ekipotensial).</li>
-  <li><b>Di Permukaan Bola ($r = R$):</b> $V = kQ/R$.</li>
-  <li><b>Di Luar Bola ($r > R$):</b> Potensial berkurang seiring bertambahnya jarak: $V = kQ/r$.</li>
-</ul>
-
-<div class="sim">
-<h3 style="color:#fff; margin-top:0;">🎛️ Simulasi Interaktif 3: Menggeser Titik Uji pada Bola Konduktor</h3>
-<div class="simGrid">
-<div class="control">
-<label>Jari-jari Bola (R): <b>3.0 meter</b></label>
-<label>Posisi Titik Uji (r): <b><span id="rSphereVal">1.5</span> m</b></label>
-<input id="rSphereRange" type="range" min="0" max="6" value="1.5" step="0.2">
-<div class="readout">V = <span id="vSphereVal">0</span> V</div>
-<p id="sphereState" style="color:#38bdf8; font-weight:bold;">Posisi: Di Dalam Bola (r < R)</p>
-</div>
-<div>
-<svg viewBox="0 0 400 240">
-<!-- Sphere -->
-<circle cx="200" cy="120" r="70" fill="rgba(59,130,246,0.15)" stroke="#38bdf8" stroke-width="3" stroke-dasharray="6 4"/>
-<text x="200" y="115" text-anchor="middle" fill="#93c5fd" font-size="12">BOLA KONDUKTOR</text>
-<text x="200" y="130" text-anchor="middle" fill="#93c5fd" font-size="12">(R = 3m)</text>
-<!-- Center Point -->
-<circle cx="200" cy="120" r="4" fill="#white"/>
-<!-- Test Point -->
-<circle id="sphereTestPoint" cx="150" cy="120" r="10" fill="#10b981"/>
-<text id="sphereTestText" x="150" y="100" text-anchor="middle" fill="#10b981" font-weight="bold" font-size="14">P</text>
-</svg>
-</div>
-</div>
-</div>
-</div>
-</section>
-
-<!-- SECTION 9: APLIKASI -->
 <section id="aplikasi">
 <div class="card">
 <span class="pill">TAHAP 3 • MENGAPLIKASI</span>
@@ -789,7 +203,7 @@ footer span { display: block; margin-top: 6px; font-size: .88rem; color: #64748b
 <div class="step">Substitusi: Ep = (9×10⁹)(2×10⁻⁶)(3×10⁻⁶)/0,3.</div>
 <div class="step"><b>Jawaban: Ep = 0,18 J.</b></div>
 </div>
-<h3 style="margin-top:24px;">Contoh 2 — Potensial</h3>
+<h3>Contoh 2 — Potensial</h3>
 <p>Q = 4 μC dan r = 2 m.</p>
 <div class="formula">V = kQ/r = (9×10⁹)(4×10⁻⁶)/2 = <b>18.000 V</b></div>
 </div>
@@ -802,7 +216,6 @@ footer span { display: block; margin-top: 6px; font-size: .88rem; color: #64748b
 </div>
 </section>
 
-<!-- SECTION 10: HOTS -->
 <section id="hots">
 <div class="card">
 <span class="pill">TAHAP 3 • BERPIKIR KRITIS</span>
@@ -817,12 +230,11 @@ footer span { display: block; margin-top: 6px; font-size: .88rem; color: #64748b
 </div>
 </section>
 
-<!-- SECTION 11: REFLEKSI -->
 <section id="refleksi">
 <div class="card reflection">
 <span class="pill">TAHAP 4 • MEREFLEKSI</span>
 <h2 class="sectionTitle">🌿 Refleksi Belajar</h2>
-<p class="muted">Pembelajaran mendalam tidak berhenti pada jawaban benar. Coba pikirkan proses belajarmu.</p>
+<p>Pembelajaran mendalam tidak berhenti pada jawaban benar. Coba pikirkan proses belajarmu.</p>
 <div class="grid">
 <div><b>1. Hal yang sekarang saya pahami:</b><textarea placeholder="Contoh: Saya sekarang memahami bahwa potensial bukan energi..."></textarea></div>
 <div><b>2. Hal yang masih membingungkan:</b><textarea placeholder="Tuliskan konsep yang ingin dipelajari lagi..."></textarea></div>
@@ -832,7 +244,6 @@ footer span { display: block; margin-top: 6px; font-size: .88rem; color: #64748b
 </div>
 </section>
 
-<!-- SECTION 12: ASESMEN -->
 <section id="asesmen">
 <div class="card">
 <span class="pill">TAHAP 4 • ASESMEN AKHIR</span>
@@ -845,7 +256,7 @@ footer span { display: block; margin-top: 6px; font-size: .88rem; color: #64748b
 <label><input type="radio" name="a3" value="a"> bertambah</label><label><input type="radio" name="a3" value="b"> berkurang</label><label><input type="radio" name="a3" value="c"> selalu sama</label></div>
 <div class="question"><b>4. Pernyataan paling tepat adalah...</b>
 <label><input type="radio" name="a4" value="a"> V dan Ep selalu sama</label><label><input type="radio" name="a4" value="b"> Ep hanya ditentukan jarak</label><label><input type="radio" name="a4" value="c"> Ep bergantung pada muatan yang ditempatkan dan potensial</label></div>
-<button class="btn" onclick="asesmen()">Lihat Skor</button><div id="score" class="result" style="display:none;"></div>
+<button class="btn" onclick="asesmen()">Lihat Skor</button><div id="score" class="result"></div>
 </div>
 </section>
 
@@ -865,135 +276,36 @@ footer span { display: block; margin-top: 6px; font-size: .88rem; color: #64748b
 </footer>
 
 <script>
-// Hide Loading Screen when page is ready
-window.addEventListener('load', () => {
-  setTimeout(() => {
-    const loader = document.getElementById('loader-screen');
-    if (loader) {
-      loader.classList.add('fade-out');
-    }
-  }, 1800);
-});
-
-const k = 9e9;
-
-/* --- SIMULASI 1 --- */
-function updateSim1(){
- const Q = +document.getElementById('qRange').value;
- const q = +document.getElementById('qTestRange').value;
- const r = +document.getElementById('rRange').value;
- 
- const V = k * (Q * 1e-6) / r;
- const Ep = (q * 1e-6) * V;
-
- document.getElementById('qVal').textContent = Q > 0 ? `+${Q}` : Q;
- document.getElementById('qTestVal').textContent = q;
- document.getElementById('rVal').textContent = r.toFixed(1);
- 
- document.getElementById('vVal').textContent = V.toLocaleString('id-ID',{maximumFractionDigits:0});
- document.getElementById('epVal').textContent = Ep.toFixed(4);
- 
- // Progress Bar V
- document.getElementById('bar').style.width = Math.min(100, Math.abs(V)/45000*100)+'%';
-
- // SVG Dynamic Elements
- const sourceCircle = document.getElementById('sourceCharge');
- sourceCircle.setAttribute('fill', Q >= 0 ? '#ef4444' : '#2563eb');
- document.getElementById('sourceText').textContent = Q >= 0 ? `+${Q}μC` : `${Q}μC`;
-
- const testX = 100 + (r / 10) * 420;
- document.getElementById('testPoint').setAttribute('cx', testX);
- document.getElementById('testText').setAttribute('x', testX);
- document.getElementById('distLine').setAttribute('x2', testX);
- document.getElementById('distText').setAttribute('x', 100 + (testX - 100)/2);
- document.getElementById('distText').textContent = `r = ${r.toFixed(1)} m`;
-
- const simExp = document.getElementById('simExplain');
- if(Q === 0) simExp.textContent = "Muatan sumber 0, potensial listrik nol di semua titik.";
- else if(r < 3) simExp.textContent = "Titik P sangat dekat dengan muatan sumber, efek potensial sangat kuat!";
- else simExp.textContent = "Semakin jauh titik P dari muatan sumber, nilai potensial semakin mengecil.";
+const k=9e9;
+function updateSim(){
+ const Q=+document.getElementById('qRange').value, r=+document.getElementById('rRange').value;
+ const V=k*Q*1e-6/r;
+ document.getElementById('qVal').textContent=Q;
+ document.getElementById('rVal').textContent=r;
+ document.getElementById('vVal').textContent=V.toLocaleString('id-ID',{maximumFractionDigits:0});
+ document.getElementById('bar').style.width=Math.min(100,V/36000*100)+'%';
+ const x=135+(r-1)/9*375;
+ document.getElementById('point').setAttribute('cx',x);
+ document.getElementById('pText').setAttribute('x',x);
+ document.getElementById('simExplain').textContent=r<3?'Titik P dekat dengan muatan sumber, sehingga potensial relatif besar.':'Titik P semakin jauh dari muatan sumber, sehingga potensial semakin kecil.';
 }
-
-document.getElementById('qRange').addEventListener('input', updateSim1);
-document.getElementById('qTestRange').addEventListener('input', updateSim1);
-document.getElementById('rRange').addEventListener('input', updateSim1);
-
-/* --- SIMULASI 2 (SUPERPOSISI) --- */
-function updateSim2(){
-  const Q1 = +document.getElementById('q1Range').value;
-  const Q2 = +document.getElementById('q2Range').value;
-  const r1 = 2.0, r2 = 2.0;
-
-  const V1 = k * (Q1 * 1e-6) / r1;
-  const V2 = k * (Q2 * 1e-6) / r2;
-  const Vtot = V1 + V2;
-
-  document.getElementById('q1Val').textContent = Q1 > 0 ? `+${Q1}` : Q1;
-  document.getElementById('q2Val').textContent = Q2 > 0 ? `+${Q2}` : Q2;
-
-  document.getElementById('q1Circle').setAttribute('fill', Q1 >= 0 ? '#ef4444' : '#2563eb');
-  document.getElementById('q2Circle').setAttribute('fill', Q2 >= 0 ? '#ef4444' : '#2563eb');
-
-  document.getElementById('v1Val').textContent = V1.toLocaleString('id-ID',{maximumFractionDigits:0});
-  document.getElementById('v2Val').textContent = V2.toLocaleString('id-ID',{maximumFractionDigits:0});
-  document.getElementById('vTotVal').textContent = Vtot.toLocaleString('id-ID',{maximumFractionDigits:0});
-}
-
-document.getElementById('q1Range').addEventListener('input', updateSim2);
-document.getElementById('q2Range').addEventListener('input', updateSim2);
-
-/* --- SIMULASI 3 (BOLA KONDUKTOR) --- */
-function updateSim3(){
-  const R = 3.0; // Jari-jari konduktor
-  const r = +document.getElementById('rSphereRange').value;
-  const Q = 5; // 5 uC
-  let V = 0;
-
-  document.getElementById('rSphereVal').textContent = r.toFixed(1);
-
-  if(r <= R){
-    V = k * (Q * 1e-6) / R; // Konstan di dalam bola
-    document.getElementById('sphereState').textContent = r === R ? "Posisi: Tepat Di Permukaan Bola (r = R)" : "Posisi: Di Dalam Bola (r < R) ➔ V Konstan!";
-  } else {
-    V = k * (Q * 1e-6) / r; // Berkurang di luar bola
-    document.getElementById('sphereState').textContent = "Posisi: Di Luar Bola (r > R) ➔ V = kQ/r";
-  }
-
-  document.getElementById('vSphereVal').textContent = V.toLocaleString('id-ID',{maximumFractionDigits:0});
-
-  // SVG update
-  const cx = 200 + (r / 6) * 150;
-  document.getElementById('sphereTestPoint').setAttribute('cx', cx);
-  document.getElementById('sphereTestText').setAttribute('x', cx);
-}
-
-document.getElementById('rSphereRange').addEventListener('input', updateSim3);
-
-// Init all simulations
-updateSim1();
-updateSim2();
-updateSim3();
+document.getElementById('qRange').addEventListener('input',updateSim);
+document.getElementById('rRange').addEventListener('input',updateSim);
+updateSim();
 
 function diagnostik(){
  let s=0;
  if(document.querySelector('input[name=d1]:checked')?.value==='b')s++;
  if(document.querySelector('input[name=d2]:checked')?.value==='b')s++;
- const res = document.getElementById('diagResult');
- res.style.display = 'inline-block';
- res.textContent = s===2?'Bagus! Pengetahuan awalmu sudah tepat.':'Tidak masalah. Gunakan materi berikut untuk membangun pemahamanmu.';
+ document.getElementById('diagResult').textContent=s===2?'Bagus! Pengetahuan awalmu sudah tepat.':'Tidak masalah. Gunakan materi berikut untuk membangun pemahamanmu.';
 }
-
-function showHots(){ document.getElementById('hotsAnswer').style.display='block'; }
-
+function showHots(){document.getElementById('hotsAnswer').style.display='block'}
 function asesmen(){
  const key={a1:'b',a2:'c',a3:'b',a4:'c'};let n=0;
  Object.keys(key).forEach(q=>{if(document.querySelector('input[name='+q+']:checked')?.value===key[q])n++});
  let msg=n===4?'Sangat baik! Pemahaman konsepmu kuat.':n>=3?'Bagus! Tinggal perkuat beberapa konsep.':n>=2?'Coba pelajari kembali bagian konsep dan simulasi.':'Mari ulangi pembelajaran dari tahap fenomena.';
- const scoreElem = document.getElementById('score');
- scoreElem.style.display = 'inline-block';
- scoreElem.textContent='Skor '+n+'/4 — '+msg;
+ document.getElementById('score').textContent='Skor '+n+'/4 — '+msg;
 }
-
 window.addEventListener('scroll',()=>{
  const h=document.documentElement, p=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100;
  document.getElementById('progressBar').style.width=p+'%';
