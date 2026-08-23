@@ -522,7 +522,7 @@ details.solution-toggle[open] summary {
   color: #cbd5e1;
 }
 
-input[type=range] {
+input[type="range"] {
   width: 100%;
   accent-color: var(--cyan);
 }
@@ -727,7 +727,7 @@ footer b {
 
         <div style="background:#f8fafc; border:1px solid var(--line); border-radius:16px; padding:20px;">
           <h3 style="color:var(--green); margin-top:0;">3. Potensial Sel Saraf (Biolistrik)</h3>
-          <p>Tubuh manusia adalah sistem listrik canggih. Membrane sel saraf (neuron) menjaga beda potensial istirahat sekitar <b>-70 mV</b> antara bagian dalam dan luar sel. Ketika otak mengirim sinyal untuk menggerakkan tanganmu, terjadi perubahan beda potensial singkat (potensial aksi) yang merambat sepanjang saraf!</p>
+          <p>Tubuh manusia adalah sistem listrik canggih. Membran sel saraf (neuron) menjaga beda potensial istirahat sekitar <b>-70 mV</b> antara bagian dalam dan luar sel. Ketika otak mengirim sinyal untuk menggerakkan tanganmu, terjadi perubahan beda potensial singkat (potensial aksi) yang merambat sepanjang saraf!</p>
         </div>
 
       </div>
@@ -742,7 +742,7 @@ footer b {
   <section id="eksplorasi">
     <div class="card">
       <span class="pill-stage">TAHAP 2 • MEMAHAMI KONSEP</span>
-      <h2 class="sectionTitle">🔎 Eksplorasi melalui Analogi Ketinggian Gravitasi</h2>
+      <h2 class="section-title">🔎 Eksplorasi melalui Analogi Ketinggian Gravitasi</h2>
       
       <p>Mengapa konsep potensial listrik sering terasa abstrak? Karena kita tidak bisa melihat muatan secara langsung. Namun, kita bisa membayangkannya dengan sangat mudah menggunakan <b>analogi medan gravitasi bumi</b>.</p>
 
@@ -912,12 +912,180 @@ footer b {
     </div>
   </section>
 
-  <!-- TAHAP 3: MENGAPLIKASI - LATIHAN SOAL LOTS TO HOTS -->
+  <!-- TAHAP 3: MENGAPLIKASI - LATIHAN SOAL LOTS TO HOTS & CONTOH FOTO -->
   <section id="latihan">
     <div class="card">
       <span class="pill-stage">TAHAP 3 • MENGAPLIKASI (PROBLEM SOLVING)</span>
       <h2 class="section-title">🧮 Latihan Soal Terstruktur: LOTS hingga HOTS</h2>
       <p>Sesuai dengan prinsip pembelajaran mendalam, setiap soal dilengkapi dengan <b>Wacana Literasi 2-3 Paragraf</b> untuk melatih kemampuan memproses informasi, serta <b>Penjelasan Solusi Langkah demi Langkah</b> yang sangat detail untuk membantumu belajar secara mandiri.</p>
+
+      <!-- CONTOH SOAL DARI FOTO 1 (SEGITIGA MUATAN) -->
+      <div class="question-card" style="border-top: 5px solid var(--cyan);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+          <span class="pill-stage" style="background:#e0f2fe; color:#0369a1;">CONTOH SOAL FOTO 1 • ENERGI POTENSIAL & USAHA PADA SEGITIGA MUATAN</span>
+          <span style="font-size:0.85rem; color:var(--muted); font-weight:700;">Soal Dokumen Utama (Gambar 4.11)</span>
+        </div>
+
+        <div class="literacy-box">
+          <h4>📐 Wacana Literasi 1A: Analisis Konfigurasi Geometri Geometri Dua Muatan Sumber</h4>
+          <p>Dalam bidang kelistrikan, susunan spasial antar muatan sumber sangat menentukan lanskap potensial elektrostatik di daerah sekitarnya. Ketika dua muatan berlawanan jenis ditempatkan pada alas segitiga, tiap titik dalam bidang dua dimensi tersebut akan merasakan efek potensial gabungan. Karena energi potensial merupakan besaran skalar, kalkulasi total dapat dilakukan cukup dengan menjumlahkan kontribusi dari masing-masing muatan sumber tanpa perlu melibatkan vektor arah.</p>
+          <p>Perpindahan suatu muatan uji dari puncak segitiga menuju ke titik tengah alas segitiga mewakili perubahan tingkat energi potensial listrik. Selisih antara energi potensial di posisi akhir dan posisi awal menentukan besarnya usaha yang dialami oleh muatan tersebut selama pergerakannya.</p>
+        </div>
+
+        <!-- VISUAL DIAGRAM SVG UNTUK GAMBAR 4.11 -->
+        <div style="text-align: center; margin: 20px 0; background: #f8fafc; border: 1px solid var(--line); border-radius: 12px; padding: 15px;">
+          <svg viewBox="0 0 400 240" style="max-width: 320px; width: 100%;">
+            <!-- Triangle Lines -->
+            <polygon points="200,30 80,180 320,180" fill="none" stroke="#475569" stroke-width="2.5"/>
+            <line x1="80" y1="180" x2="320" y2="180" stroke="#475569" stroke-width="2.5"/>
+            
+            <!-- Nodes -->
+            <!-- Node A -->
+            <circle cx="80" cy="180" r="18" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+            <text x="80" y="185" text-anchor="middle" font-weight="bold" font-size="16">+</text>
+            <text x="80" y="215" text-anchor="middle" font-weight="bold" font-size="13">A (8 μC)</text>
+
+            <!-- Node B -->
+            <circle cx="320" cy="180" r="18" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+            <text x="320" y="185" text-anchor="middle" font-weight="bold" font-size="18">-</text>
+            <text x="320" y="215" text-anchor="middle" font-weight="bold" font-size="13">B (-6 μC)</text>
+
+            <!-- Point C -->
+            <circle cx="200" cy="30" r="5" fill="#0f172a"/>
+            <text x="200" y="20" text-anchor="middle" font-weight="bold" font-size="14">C</text>
+
+            <!-- Point D -->
+            <circle cx="200" cy="180" r="5" fill="#0f172a"/>
+            <text x="200" y="170" text-anchor="middle" font-weight="bold" font-size="14">D</text>
+
+            <!-- Distance Labels -->
+            <text x="130" y="100" text-anchor="middle" font-weight="bold" font-size="12" fill="#2563eb">4 cm</text>
+            <text x="270" y="100" text-anchor="middle" font-weight="bold" font-size="12" fill="#2563eb">4 cm</text>
+            <text x="140" y="200" text-anchor="middle" font-size="12" fill="#059669">2 cm</text>
+            <text x="260" y="200" text-anchor="middle" font-size="12" fill="#059669">2 cm</text>
+          </svg>
+          <div style="font-size:0.85rem; color:var(--muted); margin-top:5px;"><b>Gambar 4.11:</b> Konfigurasi Muatan Segitiga dengan Titik Pengamatan C dan D</div>
+        </div>
+
+        <p><b>Pertanyaan Soal (Dari Foto Modul):</b><br>
+        Pada titik A dan B dari titik sudut segitiga terdapat muatan Q<sub>A</sub> = 8 μC = 8 × 10<sup>-6</sup> C dan Q<sub>B</sub> = -6 μC = -6 × 10<sup>-6</sup> C seperti pada <i>Gambar 4.11</i>. Jika terdapat muatan lain sebesar q = 2 μC, maka tentukan:<br>
+        a) Energi potensial muatan q itu jika berada di titik C,<br>
+        b) Energi potensial muatan q itu jika di titik D,<br>
+        c) Usaha untuk memindahkan muatan q dari C ke D!
+        </p>
+
+        <details class="solution-toggle">
+          <summary>🔍 Klik untuk Melihat Penjelasan Solusi Lengkap & Rinci (Sesuai Penyelesaian File Foto)</summary>
+          
+          <div class="step-scaffold">
+            <div class="step-item">
+              <b>Langkah 1: Mengidentifikasi Besaran yang Diketahui</b>
+              <ul>
+                <li>Muatan A (Q<sub>A</sub>) = +8 μC = 8 × 10<sup>-6</sup> C</li>
+                <li>Muatan B (Q<sub>B</sub>) = -6 μC = -6 × 10<sup>-6</sup> C</li>
+                <li>Muatan Uji (q) = +2 μC = 2 × 10<sup>-6</sup> C</li>
+                <li>Konstanta Coulomb (k) = 9 × 10<sup>9</sup> N·m²/C²</li>
+              </ul>
+            </div>
+
+            <div class="step-item">
+              <b>Langkah 2: Menghitung Energi Potensial di Titik C (E<sub>pC</sub>)</b>
+              <p>Jarak R<sub>AC</sub> = R<sub>BC</sub> = 4 cm = 4 × 10<sup>-2</sup> m</p>
+              <p>E<sub>pC</sub> = E<sub>pA</sub> + E<sub>pB</sub> = k · (Q<sub>A</sub>·q / R<sub>AC</sub>) + k · (Q<sub>B</sub>·q / R<sub>BC</sub>)</p>
+              <p>E<sub>pC</sub> = [ k · q / R<sub>AC</sub> ] × (Q<sub>A</sub> + Q<sub>B</sub>)</p>
+              <p>E<sub>pC</sub> = [ (9 × 10<sup>9</sup> × 2 × 10<sup>-6</sup>) / (4 × 10<sup>-2</sup>) ] × (8 × 10<sup>-6</sup> - 6 × 10<sup>-6</sup>)</p>
+              <p>E<sub>pC</sub> = [ 18 × 10<sup>3</sup> / (4 × 10<sup>-2</sup>) ] × (2 × 10<sup>-6</sup>) = 4,5 × 10<sup>5</sup> × 2 × 10<sup>-6</sup> = <b>0,9 Joule</b></p>
+            </div>
+
+            <div class="step-item">
+              <b>Langkah 3: Menghitung Energi Potensial di Titik D (E<sub>pD</sub>)</b>
+              <p>Jarak R<sub>AD</sub> = R<sub>BD</sub> = 2 cm = 2 × 10<sup>-2</sup> m</p>
+              <p>E<sub>pD</sub> = E<sub>pA</sub> + E<sub>pB</sub> = k · (Q<sub>A</sub>·q / R<sub>AD</sub>) + k · (Q<sub>B</sub>·q / R<sub>BD</sub>)</p>
+              <p>E<sub>pD</sub> = [ k · q / R<sub>AD</sub> ] × (Q<sub>A</sub> + Q<sub>B</sub>)</p>
+              <p>E<sub>pD</sub> = [ (9 × 10<sup>9</sup> × 2 × 10<sup>-6</sup>) / (2 × 10<sup>-2</sup>) ] × (8 × 10<sup>-6</sup> - 6 × 10<sup>-6</sup>)</p>
+              <p>E<sub>pD</sub> = [ 18 × 10<sup>3</sup> / (2 × 10<sup>-2</sup>) ] × (2 × 10<sup>-6</sup>) = 9,0 × 10<sup>5</sup> × 2 × 10<sup>-6</sup> = <b>1,8 Joule</b></p>
+            </div>
+
+            <div class="step-item">
+              <b>Langkah 4: Menghitung Usaha Memindahkan Muatan dari C ke D (W<sub>C→D</sub>)</b>
+              <p>Usaha W didefinisikan sebagai perubahan energi potensial sistem dari keadaan awal ke keadaan akhir:</p>
+              <p>W = ΔE<sub>p</sub> = E<sub>pD</sub> - E<sub>pC</sub></p>
+              <p>W = 1,8 Joule - 0,9 Joule = <b>0,9 Joule</b></p>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- CONTOH SOAL DARI FOTO 2 (POTENSIAL DUA MUATAN BERLAWANAN SEGARIS) -->
+      <div class="question-card" style="border-top: 5px solid var(--violet);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+          <span class="pill-stage" style="background:#f3e8ff; color:#6b21a8;">CONTOH SOAL FOTO 2 • POTENSIAL LISTRIK DUA MUATAN SEGARIS</span>
+          <span style="font-size:0.85rem; color:var(--muted); font-weight:700;">Soal Dokumen Utama (Gambar 4.13)</span>
+        </div>
+
+        <div class="literacy-box">
+          <h4>📏 Wacana Literasi 2A: Potensial Listrik pada Garis Hubung Dua Muatan Titik</h4>
+          <p>Potensial listrik di suatu titik akibat beberapa muatan sumber merupakan penjumlahan skalar aljabar dari potensial yang dihasilkan oleh masing-masing muatan. Berbeda dengan medan listrik yang memerlukan penjumlahan vektor berdasarkan arah, perhitungan potensial listrik langsung memperhitungkan tanda positif atau negatif muatan secara sistematis.</p>
+          <p>Titik yang terletak di tengah-tengah dua muatan tak sejenis merasakan pengaruh gabungan dari potensial positif muatan pertama dan potensial negatif muatan kedua. Nilai total potensial di titik tersebut menentukan besarnya energi per satuan muatan di lokasi tersebut.</p>
+        </div>
+
+        <!-- VISUAL DIAGRAM SVG UNTUK GAMBAR 4.13 -->
+        <div style="text-align: center; margin: 20px 0; background: #f8fafc; border: 1px solid var(--line); border-radius: 12px; padding: 15px;">
+          <svg viewBox="0 0 400 120" style="max-width: 360px; width: 100%;">
+            <!-- Line -->
+            <line x1="60" y1="60" x2="340" y2="60" stroke="#64748b" stroke-width="2" stroke-dasharray="4 4"/>
+            
+            <!-- Charge A -->
+            <circle cx="60" cy="60" r="18" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+            <text x="60" y="65" text-anchor="middle" font-weight="bold" font-size="18">-</text>
+            <text x="60" y="28" text-anchor="middle" font-weight="bold" font-size="13">Q<sub>A</sub> (-4 μC)</text>
+
+            <!-- Charge B -->
+            <circle cx="340" cy="60" r="18" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+            <text x="340" y="65" text-anchor="middle" font-weight="bold" font-size="16">+</text>
+            <text x="340" y="28" text-anchor="middle" font-weight="bold" font-size="13">Q<sub>B</sub> (+8 μC)</text>
+
+            <!-- Point C -->
+            <circle cx="200" cy="60" r="5" fill="#0f172a"/>
+            <text x="200" y="45" text-anchor="middle" font-weight="bold" font-size="14">C</text>
+
+            <!-- Distance Markers -->
+            <text x="130" y="85" text-anchor="middle" font-size="12" fill="#2563eb">R<sub>A</sub> = 8 cm</text>
+            <text x="270" y="85" text-anchor="middle" font-size="12" fill="#2563eb">R<sub>B</sub> = 8 cm</text>
+          </svg>
+          <div style="font-size:0.85rem; color:var(--muted); margin-top:5px;"><b>Gambar 4.13:</b> Titik C Berada Tepat di Tengah-tengah Dua Muatan Q<sub>A</sub> dan Q<sub>B</sub></div>
+        </div>
+
+        <p><b>Pertanyaan Soal (Dari Foto Modul):</b><br>
+        Dua muatan titik Q<sub>A</sub> = -4 μC dan Q<sub>B</sub> = +8 μC berjarak 16 cm. Tentukan potensial listrik di suatu titik (C) yang berada di tengah-tengah kedua muatan itu!
+        </p>
+
+        <details class="solution-toggle">
+          <summary>🔍 Klik untuk Melihat Penjelasan Solusi Lengkap & Rinci (Sesuai Penyelesaian File Foto)</summary>
+          
+          <div class="step-scaffold">
+            <div class="step-item">
+              <b>Langkah 1: Identifikasi Besaran & Konversi Satuan SI</b>
+              <ul>
+                <li>Muatan Q<sub>A</sub> = -4 μC = -4 × 10<sup>-6</sup> C</li>
+                <li>Muatan Q<sub>B</sub> = +8 μC = +8 × 10<sup>-6</sup> C</li>
+                <li>Jarak total d = 16 cm</li>
+                <li>Jarak ke titik C (tengah): R<sub>A</sub> = R<sub>B</sub> = 8 cm = 8 × 10<sup>-2</sup> m</li>
+              </ul>
+            </div>
+
+            <div class="step-item">
+              <b>Langkah 2: Menghitung Potensial Total dengan Prinsip Superposisi Skalar</b>
+              <p>Karena potensial listrik merupakan besaran skalar, maka potensial total di titik C memenuhi penjumlahan aljabar:</p>
+              <p>V<sub>C</sub> = V<sub>A</sub> + V<sub>B</sub> = k·(Q<sub>A</sub> / R<sub>A</sub>) + k·(Q<sub>B</sub> / R<sub>B</sub>)</p>
+              <p>V<sub>C</sub> = [ k / R<sub>A</sub> ] × (Q<sub>A</sub> + Q<sub>B</sub>)</p>
+              <p>V<sub>C</sub> = [ (9 × 10<sup>9</sup>) / (8 × 10<sup>-2</sup>) ] × (-4 × 10<sup>-6</sup> + 8 × 10<sup>-6</sup>)</p>
+              <p>V<sub>C</sub> = [ (9 × 10<sup>9</sup>) / (8 × 10<sup>-2</sup>) ] × (4 × 10<sup>-6</sup>)</p>
+              <p>V<sub>C</sub> = (36 × 10<sup>3</sup>) / (8 × 10<sup>-2</sup>) = 4,5 × 10<sup>5</sup> Volt = <b>450.000 Volt</b></p>
+            </div>
+          </div>
+        </details>
+      </div>
 
       <!-- SOAL 1: LOTS -->
       <div class="question-card" style="border-top: 5px solid var(--green);">
@@ -934,7 +1102,7 @@ footer b {
         </div>
 
         <p><b>Pertanyaan Soal 1:</b><br>
-        Sebuah sensor pengamat cuaca mendeteksi akumulasi muatan titik positif pada ujung tiang penangkal petir sebesar Q = +6 μC (6 × 10^-6 C). Jika tetapan Coulomb k = 9 × 10^9 N·m²/C², hitunglah:<br>
+        Sebuah sensor pengamat cuaca mendeteksi akumulasi muatan titik positif pada ujung tiang penangkal petir sebesar Q = +6 μC (6 × 10<sup>-6</sup> C). Jika tetapan Coulomb k = 9 × 10<sup>9</sup> N·m²/C², hitunglah:<br>
         a) Potensial listrik (V) pada sebuah titik P yang berjarak 3 meter dari tiang tersebut.<br>
         b) Energi potensial listrik (E<sub>p</sub>) yang dialami oleh sebuah muatan uji q = +2 μC yang berada di titik P tersebut.
         </p>
@@ -946,10 +1114,10 @@ footer b {
             <div class="step-item">
               <b>Langkah 1: Identifikasi Informasi yang Diketahui & Ditanyakan dari Soal</b>
               <ul>
-                <li>Muatan Sumber (Q) = +6 μC = +6 × 10^-6 Coulomb</li>
+                <li>Muatan Sumber (Q) = +6 μC = +6 × 10<sup>-6</sup> Coulomb</li>
                 <li>Jarak Titik P (r) = 3 meter</li>
-                <li>Muatan Uji (q) = +2 μC = +2 × 10^-6 Coulomb</li>
-                <li>Konstanta Coulomb (k) = 9 × 10^9 N·m²/C²</li>
+                <li>Muatan Uji (q) = +2 μC = +2 × 10<sup>-6</sup> Coulomb</li>
+                <li>Konstanta Coulomb (k) = 9 × 10<sup>9</sup> N·m²/C²</li>
                 <li><i>Ditanyakan:</i> Potensial Listrik di titik P (V<sub>P</sub>) dan Energi Potensial Listrik (E<sub>p</sub>).</li>
               </ul>
             </div>
@@ -958,9 +1126,9 @@ footer b {
               <b>Langkah 2: Menghitung Potensial Listrik (V<sub>P</sub>) di Titik P</b>
               <p>Gunakan formula potensial listrik oleh muatan tunggal: V = k · (Q / r)</p>
               <p>Substitusikan nilai numerik secara cermat:</p>
-              <p>V<sub>P</sub> = (9 × 10^9) × (6 × 10^-6) / 3</p>
+              <p>V<sub>P</sub> = (9 × 10<sup>9</sup>) × (6 × 10<sup>-6</sup>) / 3</p>
               <p>Sederhanakan pembagian angka utama: 6 / 3 = 2</p>
-              <p>V<sub>P</sub> = (9 × 10^9) × (2 × 10^-6) = 18 × 10^3 Volt = 18.000 Volt</p>
+              <p>V<sub>P</sub> = (9 × 10<sup>9</sup>) × (2 × 10<sup>-6</sup>) = 18 × 10<sup>3</sup> Volt = 18.000 Volt</p>
               <p><b>Arti Fisis:</b> Tingkat potensial listrik di titik P adalah 18.000 Volt (atau 18 kV). Ini menunjukkan bahwa setiap muatan 1 C yang ada di P memiliki energi 18.000 Joule.</p>
             </div>
 
@@ -968,8 +1136,8 @@ footer b {
               <b>Langkah 3: Menghitung Energi Potensial Listrik (E<sub>p</sub>) di Titik P</b>
               <p>Gunakan hubungan antara Energi Potensial, Muatan Uji, dan Potensial Titik: E<sub>p</sub> = q · V<sub>P</sub></p>
               <p>Substitusikan nilai q dan V<sub>P</sub> yang sudah didapatkan:</p>
-              <p>E<sub>p</sub> = (2 × 10^-6 C) × (18.000 V)</p>
-              <p>E<sub>p</sub> = (2 × 10^-6) × (1,8 × 10^4) = 3,6 × 10^-2 Joule = 0,036 Joule</p>
+              <p>E<sub>p</sub> = (2 × 10<sup>-6</sup> C) × (18.000 V)</p>
+              <p>E<sub>p</sub> = (2 × 10<sup>-6</sup>) × (1,8 × 10<sup>4</sup>) = 3,6 × 10<sup>-2</sup> Joule = 0,036 Joule</p>
               <p><b>Kesimpulan Akhir:</b> Potensial listrik di titik P adalah <b>18.000 V</b> dan Energi Potensial sistem dua muatan tersebut adalah <b>0,036 Joule</b>.</p>
             </div>
           </div>
@@ -991,7 +1159,7 @@ footer b {
         </div>
 
         <p><b>Pertanyaan Soal 2:</b><br>
-        Dalam sebuah pengujian modul medis, elektroda A berada pada potensial V<sub>A</sub> = +1.500 Volt dan elektroda B berada pada potensial V<sub>B</sub> = +300 Volt. Sebuah partikel obat bermuatan positif q = +4 μC (4 × 10^-6 C) dipindahkan dari elektroda A ke elektroda B melalui jaringan sintetis.<br>
+        Dalam sebuah pengujian modul medis, elektroda A berada pada potensial V<sub>A</sub> = +1.500 Volt dan elektroda B berada pada potensial V<sub>B</sub> = +300 Volt. Sebuah partikel obat bermuatan positif q = +4 μC (4 × 10<sup>-6</sup> C) dipindahkan dari elektroda A ke elektroda B melalui jaringan sintetis.<br>
         a) Hitunglah beda potensial (ΔV = V<sub>B</sub> - V<sub>A</sub>) antara titik B dan A.<br>
         b) Hitunglah usaha listrik (W<sub>A→B</sub>) yang dilakukan oleh medan listrik dalam memindahkan muatan tersebut.<br>
         c) Jelaskan arti fisis dari tanda positif atau negatif pada hasil usaha yang diperoleh!
@@ -1006,7 +1174,7 @@ footer b {
               <ul>
                 <li>Potensial Awal di Titik A (V<sub>A</sub>) = +1.500 Volt (Potensial Tinggi)</li>
                 <li>Potensial Akhir di Titik B (V<sub>B</sub>) = +300 Volt (Potensial Rendah)</li>
-                <li>Muatan yang Dipindahkan (q) = +4 μC = +4 × 10^-6 C</li>
+                <li>Muatan yang Dipindahkan (q) = +4 μC = +4 × 10<sup>-6</sup> C</li>
                 <li><i>Ditanyakan:</i> Beda Potensial (ΔV) dan Usaha Listrik (W<sub>A→B</sub>).</li>
               </ul>
             </div>
@@ -1021,8 +1189,8 @@ footer b {
               <b>Langkah 3: Menghitung Usaha oleh Medan Listrik (W<sub>A→B</sub>)</b>
               <p>Usaha yang dilakukan oleh medan listrik ketika muatan bergerak dari A ke B didefinisikan sebagai penurunan energi potensialnya: W<sub>A→B</sub> = -ΔE<sub>p</sub> = -q · (V<sub>B</sub> - V<sub>A</sub>) = q · (V<sub>A</sub> - V<sub>B</sub>)</p>
               <p>Substitusi nilai:</p>
-              <p>W<sub>A→B</sub> = (4 × 10^-6 C) × (1.500 V - 300 V)</p>
-              <p>W<sub>A→B</sub> = (4 × 10^-6) × (1.200) = 4,8 × 10^-3 Joule = +0,0048 Joule</p>
+              <p>W<sub>A→B</sub> = (4 × 10<sup>-6</sup> C) × (1.500 V - 300 V)</p>
+              <p>W<sub>A→B</sub> = (4 × 10<sup>-6</sup>) × (1.200) = 4,8 × 10<sup>-3</sup> Joule = +0,0048 Joule</p>
             </div>
 
             <div class="step-item">
@@ -1062,8 +1230,8 @@ footer b {
             <div class="step-item">
               <b>Langkah 1: Visualisasi & Identifikasi Jarak Masing-Masing Muatan ke Titik P</b>
               <ul>
-                <li>Muatan Q<sub>1</sub> = +8 μC = +8 × 10^-6 C pada x = 0</li>
-                <li>Muatan Q<sub>2</sub> = -8 μC = -8 × 10^-6 C pada x = 40 cm</li>
+                <li>Muatan Q<sub>1</sub> = +8 μC = +8 × 10<sup>-6</sup> C pada x = 0</li>
+                <li>Muatan Q<sub>2</sub> = -8 μC = -8 × 10<sup>-6</sup> C pada x = 40 cm</li>
                 <li>Titik P berada di x = 20 cm (tengah-tengah)</li>
                 <li>Jarak Q<sub>1</sub> ke P (r<sub>1</sub>) = 20 cm = 0,2 meter</li>
                 <li>Jarak Q<sub>2</sub> ke P (r<sub>2</sub>) = 20 cm = 0,2 meter</li>
@@ -1074,16 +1242,16 @@ footer b {
               <b>Langkah 2: Menghitung Potensial Total dengan Prinsip Superposisi Skalar</b>
               <p>Formula Superposisi: V<sub>total</sub> = V<sub>1</sub> + V<sub>2</sub> = k · (Q<sub>1</sub> / r<sub>1</sub>) + k · (Q<sub>2</sub> / r<sub>2</sub>)</p>
               <p>Hitung V<sub>1</sub> (dari muatan positif Q<sub>1</sub>):</p>
-              <p>V<sub>1</sub> = (9 × 10^9) × (+8 × 10^-6) / 0,2 = 72 × 10^3 / 0,2 = +360.000 Volt</p>
+              <p>V<sub>1</sub> = (9 × 10<sup>9</sup>) × (+8 × 10<sup>-6</sup>) / 0,2 = 72 × 10<sup>3</sup> / 0,2 = +360.000 Volt</p>
               <p>Hitung V<sub>2</sub> (dari muatan negatif Q<sub>2</sub> — <i>ingat tanda minus diikutsertakan!</i>):</p>
-              <p>V<sub>2</sub> = (9 × 10^9) × (-8 × 10^-6) / 0,2 = -72 × 10^3 / 0,2 = -360.000 Volt</p>
+              <p>V<sub>2</sub> = (9 × 10<sup>9</sup>) × (-8 × 10<sup>-6</sup>) / 0,2 = -72 × 10<sup>3</sup> / 0,2 = -360.000 Volt</p>
               <p>Jumlahkan keduanya secara aljabar:</p>
               <p>V<sub>total</sub> = V<sub>1</sub> + V<sub>2</sub> = (+360.000 V) + (-360.000 V) = <b>0 Volt</b></p>
             </div>
 
             <div class="step-item">
               <b>Langkah 3: Menghitung Energi Potensial Muatan Uji di Titik P</b>
-              <p>E<sub>p</sub> = q · V<sub>total</sub> = (+3 × 10^-6 C) × (0 V) = <b>0 Joule</b></p>
+              <p>E<sub>p</sub> = q · V<sub>total</sub> = (+3 × 10<sup>-6</sup> C) × (0 V) = <b>0 Joule</b></p>
             </div>
 
             <div class="step-item">
@@ -1114,7 +1282,7 @@ footer b {
         </div>
 
         <p><b>Pertanyaan Soal 4:</b><br>
-        Dalam laboratorium uji propulsi antariksa, sebuah partikel Alpha (inti atom Helium) bermuatan q = +2e = +3,2 × 10^-19 C dan bermassa m = 6,4 × 10^-27 kg dilepaskan dari keadaan diam (v<sub>1</sub> = 0) dekat kisi positif A. Partikel tersebut dipercepat oleh beda potensial elektrostatik ΔV = 10.000 Volt menuju kisi negatif B.<br>
+        Dalam laboratorium uji propulsi antariksa, sebuah partikel Alpha (inti atom Helium) bermuatan q = +2e = +3,2 × 10<sup>-19</sup> C dan bermassa m = 6,4 × 10<sup>-27</sup> kg dilepaskan dari keadaan diam (v<sub>1</sub> = 0) dekat kisi positif A. Partikel tersebut dipercepat oleh beda potensial elektrostatik ΔV = 10.000 Volt menuju kisi negatif B.<br>
         a) Tentukan perubahan energi potensial listrik (ΔE<sub>p</sub>) yang dialami partikel Alpha tersebut.<br>
         b) Berdasarkan Hukum Kekekalan Energi Mekanik, turunkan rumus dan hitunglah kecepatan akhir (v<sub>2</sub>) partikel Alpha saat tepat meninggalkan kisi B!<br>
         c) Bandingkan kecepatan hasil perhitunganmu dengan kecepatan suara di udara (≈ 340 m/s). Apa keunggulan teknologi akselerasi elektrostatik ini?
@@ -1127,10 +1295,10 @@ footer b {
             <div class="step-item">
               <b>Langkah 1: Identifikasi Variabel Fisika & Konversi SI</b>
               <ul>
-                <li>Muatan Partikel Alpha (q) = +3,2 × 10^-19 Coulomb</li>
-                <li>Massa Partikel Alpha (m) = 6,4 × 10^-27 kg</li>
+                <li>Muatan Partikel Alpha (q) = +3,2 × 10<sup>-19</sup> Coulomb</li>
+                <li>Massa Partikel Alpha (m) = 6,4 × 10<sup>-27</sup> kg</li>
                 <li>Kecepatan Awal (v<sub>1</sub>) = 0 m/s (Dilepaskan dari keadaan diam)</li>
-                <li>Beda Potensial Akselerasi (ΔV) = 10.000 Volt = 10^4 V</li>
+                <li>Beda Potensial Akselerasi (ΔV) = 10.000 Volt = 10<sup>4</sup> V</li>
                 <li><i>Ditanyakan:</i> Perubahan Energi Potensial (ΔE<sub>p</sub>) dan Kecepatan Akhir (v<sub>2</sub>).</li>
               </ul>
             </div>
@@ -1138,8 +1306,8 @@ footer b {
             <div class="step-item">
               <b>Langkah 2: Menghitung Perubahan Energi Potensial Listrik (ΔE<sub>p</sub>)</b>
               <p>ΔE<sub>p</sub> = q · ΔV</p>
-              <p>ΔE<sub>p</sub> = (3,2 × 10^-19 C) × (10.000 V) = 3,2 × 10^-15 Joule</p>
-              <p>Energi sebesar 3,2 × 10^-15 Joule ini dilepaskan oleh medan listrik dan sepenuhnya ditransfer menjadi energi kinetik partikel.</p>
+              <p>ΔE<sub>p</sub> = (3,2 × 10<sup>-19</sup> C) × (10.000 V) = 3,2 × 10<sup>-15</sup> Joule</p>
+              <p>Energi sebesar 3,2 × 10<sup>-15</sup> Joule ini dilepaskan oleh medan listrik dan sepenuhnya ditransfer menjadi energi kinetik partikel.</p>
             </div>
 
             <div class="step-item">
@@ -1155,11 +1323,11 @@ footer b {
             <div class="step-item">
               <b>Langkah 4: Hitung Nilai Numerik Kecepatan Akhir (v<sub>2</sub>)</b>
               <p>Substitusikan angka-angka ke dalam persamaan akar kuadrat:</p>
-              <p>v<sub>2</sub> = √((2 × (3,2 × 10^-19) × (10^4)) / (6,4 × 10^-27))</p>
+              <p>v<sub>2</sub> = √((2 × (3,2 × 10<sup>-19</sup>) × (10<sup>4</sup>)) / (6,4 × 10<sup>-27</sup>))</p>
               <p>Sederhanakan pembilang: 2 × 3,2 = 6,4</p>
-              <p>v<sub>2</sub> = √((6,4 × 10^-15) / (6,4 × 10^-27))</p>
-              <p>Bagi angka utama (6,4 / 6,4 = 1) dan kurangi eksponen (10^-15 - (-27) = 10^12):</p>
-              <p>v<sub>2</sub> = √(1 × 10^12) = 10^6 m/s = <b>1.000.000 m/s</b> (atau 1.000 km/s)</p>
+              <p>v<sub>2</sub> = √((6,4 × 10<sup>-15</sup>) / (6,4 × 10<sup>-27</sup>))</p>
+              <p>Bagi angka utama (6,4 / 6,4 = 1) dan kurangi eksponen (10<sup>-15</sup> - (-27) = 10<sup>12</sup>):</p>
+              <p>v<sub>2</sub> = √(1 × 10<sup>12</sup>) = 10<sup>6</sup> m/s = <b>1.000.000 m/s</b> (atau 1.000 km/s)</p>
             </div>
 
             <div class="step-item">
@@ -1185,10 +1353,10 @@ footer b {
         </div>
 
         <p><b>Pertanyaan Soal 5:</b><br>
-        Sebuah bola konduktor berongga dengan jari-jari R = 20 cm (0,2 m) diberi muatan listrik positif sebesar Q = +10 μC (10^-5 C). Tentukan dan bandingkan besarnya Potensial Listrik di tiga lokasi berikut:<br>
-        a) Titik A yang terletak di dalam rongga bola pada jarak r_A = 10 cm dari pusat bola.<br>
-        b) Titik B yang terletak tepat di permukaan kulit bola (r_B = 20 cm).<br>
-        c) Titik C yang terletak di luar bola pada jarak r_C = 50 cm dari pusat bola.<br>
+        Sebuah bola konduktor berongga dengan jari-jari R = 20 cm (0,2 m) diberi muatan listrik positif sebesar Q = +10 μC (10<sup>-5</sup> C). Tentukan dan bandingkan besarnya Potensial Listrik di tiga lokasi berikut:<br>
+        a) Titik A yang terletak di dalam rongga bola pada jarak r<sub>A</sub> = 10 cm dari pusat bola.<br>
+        b) Titik B yang terletak tepat di permukaan kulit bola (r<sub>B</sub> = 20 cm).<br>
+        c) Titik C yang terletak di luar bola pada jarak r<sub>C</sub> = 50 cm dari pusat bola.<br>
         d) Buatlah kesimpulan mengenai karakteristik potensial di dalam vs luar bola konduktor!
         </p>
 
@@ -1200,8 +1368,8 @@ footer b {
               <b>Langkah 1: Identifikasi Data & Sifat Fisis Bola Konduktor</b>
               <ul>
                 <li>Jari-jari Bola (R) = 20 cm = 0,2 meter</li>
-                <li>Muatan Total Bola (Q) = +10 μC = 10^-5 C</li>
-                <li>Konstanta Coulomb (k) = 9 × 10^9 N·m²/C²</li>
+                <li>Muatan Total Bola (Q) = +10 μC = 10<sup>-5</sup> C</li>
+                <li>Konstanta Coulomb (k) = 9 × 10<sup>9</sup> N·m²/C²</li>
               </ul>
             </div>
 
@@ -1209,21 +1377,21 @@ footer b {
               <b>Langkah 2: Menghitung Potensial di Permukaan Bola (Titik B)</b>
               <p>Untuk titik di permukaan bola (r = R = 0,2 m):</p>
               <p>V<sub>permukaan</sub> = k · (Q / R)</p>
-              <p>V_B = (9 × 10^9) × 10^-5 / 0,2 = 9 × 10^4 / 0,2 = <b>450.000 Volt</b></p>
+              <p>V<sub>B</sub> = (9 × 10<sup>9</sup>) × 10<sup>-5</sup> / 0,2 = 9 × 10<sup>4</sup> / 0,2 = <b>450.000 Volt</b></p>
             </div>
 
             <div class="step-item">
               <b>Langkah 3: Menghitung Potensial di DALAM Rongga Bola (Titik A)</b>
               <p><b>Konsep Kunci:</b> Di dalam rongga bola konduktor (r < R), Medan Listrik bernilai NOL (E<sub>dalam</sub> = 0). Sesuai hubungan E = -dV/dr, jika turunan potensial adalah nol, berarti <b>Potensial Listrik di seluruh rongga dalam bola bernilai KONSTAN dan SAMA DENGAN potensial di permukaannya!</b></p>
-              <p>V_A = V<sub>permukaan</sub> = <b>450.000 Volt</b></p>
+              <p>V<sub>A</sub> = V<sub>permukaan</sub> = <b>450.000 Volt</b></p>
               <p><i>Miskonsepsi Siswa:</i> Banyak siswa mengira karena medan di dalam nol, maka potensial di dalam juga nol. Ini SALAH! Potensial di dalam tidak nol, melainkan seragam/konstan bernilai 450.000 V.</p>
             </div>
 
             <div class="step-item">
               <b>Langkah 4: Menghitung Potensial di LUAR Bola (Titik C)</b>
-              <p>Untuk titik di luar bola (r_C = 50 cm = 0,5 m > R), bola dianggap seperti muatan titik yang terpusat di tengahnya:</p>
-              <p>V_C = k · (Q / r_C)</p>
-              <p>V_C = (9 × 10^9) × 10^-5 / 0,5 = 9 × 10^4 / 0,5 = <b>180.000 Volt</b></p>
+              <p>Untuk titik di luar bola (r<sub>C</sub> = 50 cm = 0,5 m > R), bola dianggap seperti muatan titik yang terpusat di tengahnya:</p>
+              <p>V<sub>C</sub> = k · (Q / r<sub>C</sub>)</p>
+              <p>V<sub>C</sub> = (9 × 10<sup>9</sup>) × 10<sup>-5</sup> / 0,5 = 9 × 10<sup>4</sup> / 0,5 = <b>180.000 Volt</b></p>
             </div>
 
             <div class="step-item">
