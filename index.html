@@ -21,6 +21,12 @@
   --muted: #475569;
   --line: #e2e8f0;
   --highlight: #f0f9ff;
+  
+  /* Dark theme variables for story section */
+  --story-card-bg: rgba(30, 41, 59, 0.7);
+  --story-card-border: #334155;
+  --story-text-sec: #94a3b8;
+  --story-accent-amber: #f59e0b;
 }
 
 * {
@@ -35,13 +41,99 @@ body {
   color: var(--text);
   line-height: 1.8;
   font-size: 16px;
+  overflow-x: hidden;
 }
 
 button, input, textarea {
   font: inherit;
 }
 
-/* HEADER & HERO */
+/* =========================================================
+   ENTRY / LOADING SCREEN
+   ========================================================= */
+#entry-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(135deg, #020617 0%, #0b132b 50%, #1e1b4b 100%);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+#entry-screen.fade-out {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.entry-badge {
+  background: rgba(6, 182, 212, 0.15);
+  border: 1px solid var(--cyan);
+  color: var(--cyan);
+  padding: 6px 18px;
+  border-radius: 99px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.entry-title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  margin: 0 0 10px 0;
+  background: linear-gradient(135deg, #ffffff 0%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.entry-subtitle {
+  color: #94a3b8;
+  max-width: 600px;
+  font-size: 1.1rem;
+  margin-bottom: 40px;
+}
+
+.entry-btn {
+  background: linear-gradient(135deg, var(--blue), var(--cyan));
+  color: white;
+  border: none;
+  padding: 18px 42px;
+  border-radius: 50px;
+  font-size: 1.2rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(6, 182, 212, 0.4);
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  animation: pulse-btn 2s infinite;
+}
+
+.entry-btn:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 15px 40px rgba(6, 182, 212, 0.6);
+}
+
+@keyframes pulse-btn {
+  0% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.6); }
+  70% { box-shadow: 0 0 0 20px rgba(6, 182, 212, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0); }
+}
+
+/* =========================================================
+   HEADER & HERO
+   ========================================================= */
 header {
   background: linear-gradient(135deg, #090d16 0%, #111827 40%, #1e1b4b 100%);
   color: white;
@@ -135,7 +227,9 @@ header p.subtitle {
   color: #f1f5f9;
 }
 
-/* NAVIGATION */
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
 nav {
   position: sticky;
   top: 0;
@@ -181,7 +275,9 @@ nav {
   transition: width 0.2s ease-out;
 }
 
-/* MAIN LAYOUT */
+/* =========================================================
+   MAIN LAYOUT & STYLES
+   ========================================================= */
 main {
   max-width: 1200px;
   margin: auto;
@@ -202,10 +298,33 @@ section {
   margin-bottom: 24px;
 }
 
+/* DARK CARD FOR STORY SECTION */
+.card-dark {
+  background: #0f172a;
+  color: #f8fafc;
+  border: 1px solid var(--story-card-border);
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  margin-bottom: 24px;
+}
+
+.card-dark p {
+  color: #e2e8f0;
+}
+
 .section-title {
   font-size: 1.85rem;
   font-weight: 800;
   color: var(--navy);
+  margin: 10px 0 16px;
+  letter-spacing: -0.3px;
+}
+
+.section-title-dark {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--cyan);
   margin: 10px 0 16px;
   letter-spacing: -0.3px;
 }
@@ -249,6 +368,64 @@ section {
 .callout.red {
   border-color: var(--red);
   background: #fef2f2;
+}
+
+/* CERITA PENGANTAR SPECIFIC STYLES */
+.dialogue {
+  background: rgba(15, 23, 42, 0.6);
+  border-left: 4px solid var(--cyan);
+  padding: 1rem;
+  margin: 1rem 0;
+  border-radius: 0 8px 8px 0;
+  font-style: italic;
+  color: #f1f5f9;
+}
+
+.simulation-container-story {
+  background: #020617;
+  border: 1px solid var(--story-card-border);
+  border-radius: 16px;
+  overflow: hidden;
+  margin: 1.5rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+canvas#simCanvasStory {
+  width: 100%;
+  max-width: 800px;
+  height: 350px;
+  background: #090d16;
+  display: block;
+}
+
+.controls-story {
+  padding: 1rem;
+  width: 100%;
+  background: rgba(15, 23, 42, 0.8);
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.important-note-story {
+  background: rgba(239, 68, 68, 0.1);
+  border-left: 4px solid var(--red);
+  padding: 1rem;
+  margin: 1rem 0;
+  border-radius: 0 8px 8px 0;
+}
+
+.quote-box-story {
+  text-align: center;
+  font-size: 1.2rem;
+  font-style: italic;
+  color: var(--orange);
+  border-top: 1px solid var(--story-card-border);
+  padding-top: 1.5rem;
+  margin-top: 2rem;
 }
 
 /* LEARNING FLOW DIAGRAM */
@@ -318,6 +495,15 @@ th {
   background: #f1f5f9;
   color: var(--navy);
   font-weight: 700;
+}
+
+.card-dark th {
+  background-color: rgba(56, 189, 248, 0.2);
+  color: var(--cyan);
+}
+
+.card-dark td, .card-dark th {
+  border-color: var(--story-card-border);
 }
 
 tr:last-child td {
@@ -534,20 +720,6 @@ input[type="range"] {
   margin: 6px 0;
 }
 
-.progress-bar-sim {
-  height: 12px;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 99px;
-  overflow: hidden;
-}
-
-.progress-bar-sim-fill {
-  height: 100%;
-  background: linear-gradient(90deg, #22d3ee, #818cf8);
-  width: 50%;
-  transition: width 0.2s;
-}
-
 /* REFLECTION TEXTAREA */
 .reflection-grid {
   display: grid;
@@ -591,7 +763,7 @@ footer b {
   .sim-grid, .reflection-grid {
     grid-template-columns: 1fr;
   }
-  .card {
+  .card, .card-dark {
     padding: 20px;
   }
   header {
@@ -602,6 +774,21 @@ footer b {
 </head>
 <body>
 
+<!-- =========================================================
+     LAYAR ENTRY / LOADING OVERLAY
+     ========================================================= -->
+<div id="entry-screen">
+  <span class="entry-badge">⚡ MODUL FISIKA INTERAKTIF</span>
+  <h1 class="entry-title">Deep Learning Fisika SMA</h1>
+  <p class="entry-subtitle">Konsep Potensial & Energi Potensial Listrik melalui Pendekatan Pembelajaran Mendalam</p>
+  <button class="entry-btn" onclick="enterApp()">
+    <span>⚡ Klik / Ketuk untuk Masuk ke Web</span>
+  </button>
+</div>
+
+<!-- =========================================================
+     HEADER HERO
+     ========================================================= -->
 <header>
   <div class="wrap">
     <span class="badge-tag">⚡ MODUL DIGITAL INTERAKTIF • DEEP LEARNING FISIKA SMA</span>
@@ -619,8 +806,12 @@ footer b {
   </div>
 </header>
 
+<!-- =========================================================
+     STICKY NAVIGATION (TAMBAHAN MENU CERITA PENGANTAR)
+     ========================================================= -->
 <nav>
   <div class="nav-container wrap">
+    <a href="#cerita">🛝 Cerita Pengantar</a>
     <a href="#orientasi">🌱 Orientasi</a>
     <a href="#diagnostik">🧠 Diagnostik</a>
     <a href="#fenomena">🔋 Fenomena</a>
@@ -638,7 +829,131 @@ footer b {
 
 <main>
 
-  <!-- TAHAP 1: MENGALAMI - ORIENTASI -->
+  <!-- =========================================================
+       MENU BARU: CERITA PENGANTAR (DARI DOKUMEN SOURCE 4)
+       ========================================================= -->
+  <section id="cerita">
+    <div class="card-dark">
+      <span class="pill-stage" style="background: rgba(56, 189, 248, 0.2); color: var(--cyan);">PENGANTAR ANALOGI NYATA</span>
+      <h2 class="section-title-dark">🛝 Dari Perosotan ke Dunia Listrik</h2>
+      <p style="color: var(--story-text-sec);">Memahami Konsep Potensial Listrik dan Energi Potensial Listrik Melalui Cerita Kehidupan Sehari-hari</p>
+      
+      <!-- BAGIAN CERITA -->
+      <p>Langit sore mulai menggelap ketika Budi dan adiknya, Kiki, bermain di sebuah taman kota. Di tengah taman terdapat sebuah perosotan yang cukup tinggi. Kiki memandang puncak perosotan itu dengan mata berbinar, lalu bertanya,</p>
+      
+      <div class="dialogue">
+          “Kak, kenapa kalau kita meluncur dari paling atas, rasanya lebih kencang dibandingkan kalau mulai dari tengah?”
+      </div>
+
+      <p>Budi tersenyum dan menjawab, “Karena posisi awalmu berbeda. Ketika kamu berada di tempat yang lebih tinggi, kamu memiliki energi potensial gravitasi yang lebih besar. Saat meluncur turun, sebagian energi potensial itu berubah menjadi energi kinetik, sehingga kecepatannya dapat menjadi lebih besar.”</p>
+
+      <div class="dialogue">
+          Kiki kemudian bertanya lagi, “Jadi, semakin tinggi posisi kita, semakin besar energi potensialnya?”
+      </div>
+
+      <p>“Benar,” jawab Budi. “Tetapi energi potensial juga bergantung pada massa benda dan pilihan titik acuan ketinggiannya. Yang penting, perbedaan posisi menyebabkan adanya perbedaan energi yang dapat berubah menjadi bentuk energi lain.”</p>
+
+      <p>Kiki mulai memperhatikan perosotan tersebut. Ia kemudian berpikir, “Kalau benda memiliki energi karena posisinya terhadap gravitasi, apakah sesuatu yang memiliki muatan listrik juga bisa memiliki energi karena posisinya?”</p>
+
+      <p>Pertanyaan sederhana itu ternyata membawa mereka ke dunia listrik.</p>
+
+      <!-- ANIMASI INTERAKTIF PEROSOTAN & LISTRIK -->
+      <div class="simulation-container-story">
+          <canvas id="simCanvasStory" width="800" height="350"></canvas>
+          <div class="controls-story">
+              <button class="btn" onclick="startSlide()">▶️ Jalankan Perosotan (Gravitasi)</button>
+              <button class="btn" onclick="startPosCharge()">⚡ Gerakkan Muatan Positif (+)</button>
+              <button class="btn" onclick="startNegCharge()">⚡ Gerakkan Muatan Negatif (-)</button>
+          </div>
+      </div>
+
+      <!-- PENGANTAR ANALOGI -->
+      <h3 style="color: var(--story-accent-amber); margin-top: 24px;">⚡ Menghubungkan Perosotan dengan Dunia Listrik</h3>
+      <p>Peristiwa Kiki meluncur dari tempat tinggi dapat digunakan sebagai analogi untuk membantu memahami konsep potensial listrik dan energi potensial listrik.</p>
+      <p>Namun, perlu diingat bahwa gravitasi dan listrik merupakan fenomena yang berbeda. Analogi digunakan untuk membantu memahami hubungan antarkonsep, bukan berarti keduanya sama persis.</p>
+
+      <!-- POIN 1 -->
+      <h3 style="color: var(--story-accent-amber); margin-top: 20px;">1. 📍 Posisi dan Potensial Listrik</h3>
+      <p>Pada perosotan, posisi atau ketinggian menunjukkan kondisi energi potensial gravitasi suatu benda terhadap titik acuan.</p>
+      <p>Dalam listrik, kita mengenal potensial listrik (V). Potensial listrik pada suatu titik menyatakan energi potensial listrik per satuan muatan positif uji yang ditempatkan di titik tersebut.</p>
+      
+      <div class="formula-box">
+          V = EP / q &nbsp;&nbsp;&nbsp;atau&nbsp;&nbsp;&nbsp; EP = qV
+      </div>
+
+      <p>Potensial listrik merupakan sifat dari lingkungan listrik pada suatu titik, yang ditentukan oleh sumber muatan dan konfigurasi sistem. Potensial tidak bergantung pada besar muatan uji yang kita gunakan untuk mengukurnya. Jadi, kita dapat membayangkan potensial listrik seperti “peta energi per satuan muatan” di berbagai titik dalam suatu medan listrik.</p>
+
+      <!-- POIN 2 -->
+      <h3 style="color: var(--story-accent-amber); margin-top: 20px;">2. 🔋 Energi Potensial Listrik</h3>
+      <p>Ketika Kiki berada di tempat yang lebih tinggi pada perosotan, ia memiliki energi potensial gravitasi karena posisinya terhadap Bumi. Demikian pula, sebuah muatan listrik memiliki energi potensial listrik karena posisinya dalam medan listrik atau karena interaksinya dengan muatan listrik lainnya.</p>
+
+      <p>Hubungan ini menunjukkan bahwa untuk suatu titik dengan potensial tertentu, energi potensial listrik bergantung pada besar dan tanda muatan.</p>
+      <div class="important-note-story">
+          <strong>Catatan penting:</strong> Berbeda dengan massa pada gravitasi, muatan listrik dapat bernilai positif atau negatif. Karena itu, energi potensial listrik juga dapat bernilai positif atau negatif, bergantung pada sistem dan pilihan titik acuan.
+      </div>
+
+      <!-- POIN 3 -->
+      <h3 style="color: var(--story-accent-amber); margin-top: 20px;">3. ⛰️ Perbedaan Ketinggian dan Beda Potensial</h3>
+      <p>Perhatikan kembali perosotan. Ada perbedaan ketinggian antara puncak dan bagian bawah. Perbedaan ketinggian tersebut menyebabkan energi potensial gravitasi dapat berubah ketika Kiki meluncur.</p>
+      <p>Dalam listrik, kita mengenal beda potensial atau tegangan (ΔV = V₂ − V₁). Beda potensial inilah yang sangat penting dalam memahami bagaimana energi listrik dapat berubah ketika muatan berpindah dari satu titik ke titik lainnya.</p>
+
+      <!-- POIN 4 -->
+      <h3 style="color: var(--story-accent-amber); margin-top: 20px;">4. ⚠️ Apakah Muatan Selalu Bergerak dari Potensial Tinggi ke Rendah?</h3>
+      <p>Di sinilah analogi perosotan perlu digunakan dengan hati-hati. Pada perosotan, benda bermassa cenderung bergerak menuju posisi dengan energi potensial gravitasi yang lebih rendah jika tidak ada gaya lain yang menahannya.</p>
+      <p>Untuk listrik, arah gerak muatan tidak selalu sederhana dari potensial tinggi ke potensial rendah:</p>
+      <ul style="margin-left: 20px; color: #e2e8f0; margin-bottom: 15px;">
+          <li><strong>Muatan positif</strong> cenderung bergerak searah medan listrik, yaitu dari potensial lebih tinggi menuju potensial lebih rendah jika hanya gaya listrik yang bekerja.</li>
+          <li><strong>Muatan negatif</strong> mengalami gaya berlawanan arah medan listrik sehingga kecenderungan geraknya dapat menuju potensial yang lebih tinggi.</li>
+      </ul>
+
+      <!-- TABEL KESIMPULAN CERITA -->
+      <h3 style="color: var(--cyan); margin-top: 28px;">🧠 Mari Hubungkan Keduanya</h3>
+      <div class="table-wrap">
+          <table>
+              <thead>
+                  <tr>
+                      <th>Perosotan (Gravitasi)</th>
+                      <th>Dunia Listrik (Elektrostatik)</th>
+                  </tr>
+              </thead>
+              <tbody>
+                  <tr>
+                      <td>Ketinggian (h)</td>
+                      <td>Potensial listrik (V)</td>
+                  </tr>
+                  <tr>
+                      <td>Benda bermassa (m)</td>
+                      <td>Muatan listrik (q)</td>
+                  </tr>
+                  <tr>
+                      <td>Energi karena posisi (E<sub>pg</sub>)</td>
+                      <td>Energi potensial listrik (E<sub>p</sub>)</td>
+                  </tr>
+                  <tr>
+                      <td>Perbedaan ketinggian (Δh)</td>
+                      <td>Beda potensial/tegangan (ΔV)</td>
+                  </tr>
+                  <tr>
+                      <td>Meluncur karena perubahan energi</td>
+                      <td>Muatan dapat mengalami perubahan energi saat berpindah</td>
+                  </tr>
+                  <tr>
+                      <td>Gravitasi</td>
+                      <td>Gaya listrik/medan listrik sebagai fenomena yang berbeda</td>
+                  </tr>
+              </tbody>
+          </table>
+      </div>
+
+      <div class="quote-box-story">
+          “Jangan hanya menghafal rumus. Tanyakan apa yang sebenarnya diceritakan oleh rumus tersebut tentang alam.”
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       TAHAP 1: MENGALAMI - ORIENTASI
+       ========================================================= -->
   <section id="orientasi">
     <div class="card">
       <span class="pill-stage">TAHAP 1 • MENGALAMI (EXPERIENCING)</span>
@@ -675,7 +990,9 @@ footer b {
     </div>
   </section>
 
-  <!-- TAHAP 1: MENGALAMI - DIAGNOSTIK -->
+  <!-- =========================================================
+       TAHAP 1: MENGALAMI - DIAGNOSTIK
+       ========================================================= -->
   <section id="diagnostik">
     <div class="card">
       <span class="pill-stage">TAHAP 1 • AKTIVASI PENGETAHUAN AWAL</span>
@@ -705,7 +1022,9 @@ footer b {
     </div>
   </section>
 
-  <!-- TAHAP 1: MENGALAMI - FENOMENA -->
+  <!-- =========================================================
+       TAHAP 1: MENGALAMI - FENOMENA
+       ========================================================= -->
   <section id="fenomena">
     <div class="card">
       <span class="pill-stage">TAHAP 1 • MENGALAMI FENOMENA</span>
@@ -738,7 +1057,9 @@ footer b {
     </div>
   </section>
 
-  <!-- TAHAP 2: MEMAHAMI - EKSPLORASI & ANALOGI -->
+  <!-- =========================================================
+       TAHAP 2: MEMAHAMI - EKSPLORASI & ANALOGI
+       ========================================================= -->
   <section id="eksplorasi">
     <div class="card">
       <span class="pill-stage">TAHAP 2 • MEMAHAMI KONSEP</span>
@@ -791,7 +1112,9 @@ footer b {
     </div>
   </section>
 
-  <!-- TAHAP 2: MEMAHAMI - KONSEP INTI -->
+  <!-- =========================================================
+       TAHAP 2: MEMAHAMI - KONSEP INTI
+       ========================================================= -->
   <section id="konsep">
     <div class="card">
       <span class="pill-stage">TAHAP 2 • KONSTRUKSI KONSEP INTI</span>
@@ -850,7 +1173,9 @@ footer b {
     </div>
   </section>
 
-  <!-- TAHAP 2: MEMAHAMI - SIMULASI INTERAKTIF -->
+  <!-- =========================================================
+       TAHAP 2: MEMAHAMI - SIMULASI INTERAKTIF
+       ========================================================= -->
   <section id="simulasi">
     <div class="card">
       <span class="pill-stage">TAHAP 2 • EKSPLORASI INTERAKTIF</span>
@@ -912,7 +1237,9 @@ footer b {
     </div>
   </section>
 
-  <!-- TAHAP 3: MENGAPLIKASI - LATIHAN SOAL LOTS TO HOTS & CONTOH FOTO -->
+  <!-- =========================================================
+       TAHAP 3: MENGAPLIKASI - LATIHAN SOAL LOTS TO HOTS
+       ========================================================= -->
   <section id="latihan">
     <div class="card">
       <span class="pill-stage">TAHAP 3 • MENGAPLIKASI (PROBLEM SOLVING)</span>
@@ -927,7 +1254,7 @@ footer b {
         </div>
 
         <div class="literacy-box">
-          <h4>📐 Wacana Literasi 1A: Analisis Konfigurasi Geometri Geometri Dua Muatan Sumber</h4>
+          <h4>📐 Wacana Literasi 1A: Analisis Konfigurasi Geometri Dua Muatan Sumber</h4>
           <p>Dalam bidang kelistrikan, susunan spasial antar muatan sumber sangat menentukan lanskap potensial elektrostatik di daerah sekitarnya. Ketika dua muatan berlawanan jenis ditempatkan pada alas segitiga, tiap titik dalam bidang dua dimensi tersebut akan merasakan efek potensial gabungan. Karena energi potensial merupakan besaran skalar, kalkulasi total dapat dilakukan cukup dengan menjumlahkan kontribusi dari masing-masing muatan sumber tanpa perlu melibatkan vektor arah.</p>
           <p>Perpindahan suatu muatan uji dari puncak segitiga menuju ke titik tengah alas segitiga mewakili perubahan tingkat energi potensial listrik. Selisih antara energi potensial di posisi akhir dan posisi awal menentukan besarnya usaha yang dialami oleh muatan tersebut selama pergerakannya.</p>
         </div>
@@ -935,30 +1262,23 @@ footer b {
         <!-- VISUAL DIAGRAM SVG UNTUK GAMBAR 4.11 -->
         <div style="text-align: center; margin: 20px 0; background: #f8fafc; border: 1px solid var(--line); border-radius: 12px; padding: 15px;">
           <svg viewBox="0 0 400 240" style="max-width: 320px; width: 100%;">
-            <!-- Triangle Lines -->
             <polygon points="200,30 80,180 320,180" fill="none" stroke="#475569" stroke-width="2.5"/>
             <line x1="80" y1="180" x2="320" y2="180" stroke="#475569" stroke-width="2.5"/>
             
-            <!-- Nodes -->
-            <!-- Node A -->
             <circle cx="80" cy="180" r="18" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
             <text x="80" y="185" text-anchor="middle" font-weight="bold" font-size="16">+</text>
             <text x="80" y="215" text-anchor="middle" font-weight="bold" font-size="13">A (8 μC)</text>
 
-            <!-- Node B -->
             <circle cx="320" cy="180" r="18" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
             <text x="320" y="185" text-anchor="middle" font-weight="bold" font-size="18">-</text>
             <text x="320" y="215" text-anchor="middle" font-weight="bold" font-size="13">B (-6 μC)</text>
 
-            <!-- Point C -->
             <circle cx="200" cy="30" r="5" fill="#0f172a"/>
             <text x="200" y="20" text-anchor="middle" font-weight="bold" font-size="14">C</text>
 
-            <!-- Point D -->
             <circle cx="200" cy="180" r="5" fill="#0f172a"/>
             <text x="200" y="170" text-anchor="middle" font-weight="bold" font-size="14">D</text>
 
-            <!-- Distance Labels -->
             <text x="130" y="100" text-anchor="middle" font-weight="bold" font-size="12" fill="#2563eb">4 cm</text>
             <text x="270" y="100" text-anchor="middle" font-weight="bold" font-size="12" fill="#2563eb">4 cm</text>
             <text x="140" y="200" text-anchor="middle" font-size="12" fill="#059669">2 cm</text>
@@ -1032,24 +1352,19 @@ footer b {
         <!-- VISUAL DIAGRAM SVG UNTUK GAMBAR 4.13 -->
         <div style="text-align: center; margin: 20px 0; background: #f8fafc; border: 1px solid var(--line); border-radius: 12px; padding: 15px;">
           <svg viewBox="0 0 400 120" style="max-width: 360px; width: 100%;">
-            <!-- Line -->
             <line x1="60" y1="60" x2="340" y2="60" stroke="#64748b" stroke-width="2" stroke-dasharray="4 4"/>
             
-            <!-- Charge A -->
             <circle cx="60" cy="60" r="18" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
             <text x="60" y="65" text-anchor="middle" font-weight="bold" font-size="18">-</text>
             <text x="60" y="28" text-anchor="middle" font-weight="bold" font-size="13">Q<sub>A</sub> (-4 μC)</text>
 
-            <!-- Charge B -->
             <circle cx="340" cy="60" r="18" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
             <text x="340" y="65" text-anchor="middle" font-weight="bold" font-size="16">+</text>
             <text x="340" y="28" text-anchor="middle" font-weight="bold" font-size="13">Q<sub>B</sub> (+8 μC)</text>
 
-            <!-- Point C -->
             <circle cx="200" cy="60" r="5" fill="#0f172a"/>
             <text x="200" y="45" text-anchor="middle" font-weight="bold" font-size="14">C</text>
 
-            <!-- Distance Markers -->
             <text x="130" y="85" text-anchor="middle" font-size="12" fill="#2563eb">R<sub>A</sub> = 8 cm</text>
             <text x="270" y="85" text-anchor="middle" font-size="12" fill="#2563eb">R<sub>B</sub> = 8 cm</text>
           </svg>
@@ -1408,7 +1723,9 @@ footer b {
     </div>
   </section>
 
-  <!-- TAHAP 4: MEREFLEKSI - REFLEKSI METAKOGNITIF -->
+  <!-- =========================================================
+       TAHAP 4: MEREFLEKSI - REFLEKSI METAKOGNITIF
+       ========================================================= -->
   <section id="refleksi">
     <div class="card">
       <span class="pill-stage">TAHAP 4 • MEREFLEKSI (REFLEKSI METAKOGNITIF)</span>
@@ -1439,7 +1756,9 @@ footer b {
     </div>
   </section>
 
-  <!-- TAHAP 4: ASESMEN AKHIR INTERAKTIF -->
+  <!-- =========================================================
+       TAHAP 4: ASESMEN AKHIR INTERAKTIF
+       ========================================================= -->
   <section id="asesmen">
     <div class="card">
       <span class="pill-stage">TAHAP 4 • ASESMEN MANDIRI AKHIR</span>
@@ -1500,7 +1819,19 @@ footer b {
   </div>
 </footer>
 
+<!-- =========================================================
+     JAVASCRIPT FUNCTIONALITY
+     ========================================================= -->
 <script>
+// ENTRY SCREEN FUNCTION
+function enterApp() {
+  const entryScreen = document.getElementById('entry-screen');
+  entryScreen.classList.add('fade-out');
+  setTimeout(() => {
+    entryScreen.style.display = 'none';
+  }, 800);
+}
+
 // SCROLL PROGRESS BAR
 window.addEventListener('scroll', () => {
   const winScroll = document.documentElement.scrollTop;
@@ -1531,7 +1862,7 @@ function checkDiagnostik() {
   }
 }
 
-// SIMULATION SCRIPT
+// MAIN SIMULATION SCRIPT
 const kConst = 9e9;
 const qSimSlider = document.getElementById('qSimSlider');
 const qTestSlider = document.getElementById('qTestSlider');
@@ -1629,6 +1960,163 @@ function checkAsesmen() {
     resultDiv.innerHTML = '<div class="callout orange">📚 <b>SKOR ' + percent + '/100.</b> Tetap semangat! Luangkan waktu untuk membaca kembali penjelasan pembahasan Soal 1 sampai 5.</div>';
   }
 }
+
+// STORY SECTION ANIMATION CANVAS SCRIPT
+const canvasStory = document.getElementById('simCanvasStory');
+const ctxStory = canvasStory.getContext('2d');
+
+let slideProgress = 0;
+let isSliding = false;
+
+let posChargeX = 470;
+let isPosMoving = false;
+
+let negChargeX = 710;
+let isNegMoving = false;
+
+function startSlide() {
+  if (!isSliding) {
+    slideProgress = 0;
+    isSliding = true;
+  }
+}
+
+function startPosCharge() {
+  if (!isPosMoving) {
+    posChargeX = 470;
+    isPosMoving = true;
+  }
+}
+
+function startNegCharge() {
+  if (!isNegMoving) {
+    negChargeX = 710;
+    isNegMoving = true;
+  }
+}
+
+function drawStoryCanvas() {
+  ctxStory.clearRect(0, 0, canvasStory.width, canvasStory.height);
+
+  // Divider Line
+  ctxStory.strokeStyle = '#334155';
+  ctxStory.setLineDash([5, 5]);
+  ctxStory.beginPath();
+  ctxStory.moveTo(400, 0);
+  ctxStory.lineTo(400, 350);
+  ctxStory.stroke();
+  ctxStory.setLineDash([]);
+
+  // --- SISI KIRI: PEROSOTAN GRAVITASI ---
+  ctxStory.fillStyle = '#38bdf8';
+  ctxStory.font = 'bold 14px sans-serif';
+  ctxStory.fillText("ANALOGI: PEROSOTAN (GRAVITASI)", 20, 30);
+
+  ctxStory.fillStyle = '#94a3b8';
+  ctxStory.font = '12px sans-serif';
+  ctxStory.fillText("Tinggi (Potensial Tinggi)", 40, 80);
+  ctxStory.fillText("Rendah (Potensial Rendah)", 220, 280);
+
+  // Tangga & Perosotan
+  ctxStory.strokeStyle = '#64748b';
+  ctxStory.lineWidth = 4;
+  ctxStory.beginPath();
+  ctxStory.moveTo(50, 270);
+  ctxStory.lineTo(150, 90);
+  ctxStory.lineTo(190, 90);
+  ctxStory.bezierCurveTo(240, 90, 260, 270, 350, 270);
+  ctxStory.stroke();
+
+  // Karakter Kiki
+  if (isSliding) {
+    slideProgress += 0.015;
+    if (slideProgress > 1) {
+      slideProgress = 1;
+      isSliding = false;
+    }
+  }
+  
+  let t = slideProgress;
+  let kikiX = (1-t)*(1-t)*190 + 2*(1-t)*t*250 + t*t*350;
+  let kikiY = (1-t)*(1-t)*90 + 2*(1-t)*t*230 + t*t*270;
+
+  ctxStory.fillStyle = '#f59e0b';
+  ctxStory.beginPath();
+  ctxStory.arc(kikiX, kikiY - 12, 10, 0, Math.PI * 2);
+  ctxStory.fill();
+
+  // --- SISI KANAN: MEDAN LISTRIK ---
+  ctxStory.fillStyle = '#f59e0b';
+  ctxStory.font = 'bold 14px sans-serif';
+  ctxStory.fillText("DUNIA LISTRIK: BEDA POTENSIAL", 420, 30);
+
+  // Plat V tinggi & V rendah
+  ctxStory.fillStyle = '#ef4444';
+  ctxStory.fillRect(450, 70, 15, 200);
+  ctxStory.fillStyle = '#38bdf8';
+  ctxStory.fillText("Plat (+)", 435, 60);
+  ctxStory.fillText("V Tinggi", 435, 285);
+
+  ctxStory.fillStyle = '#3b82f6';
+  ctxStory.fillRect(730, 70, 15, 200);
+  ctxStory.fillStyle = '#38bdf8';
+  ctxStory.fillText("Plat (-)", 720, 60);
+  ctxStory.fillText("V Rendah", 715, 285);
+
+  // Medan Listrik (Garis Panah)
+  ctxStory.strokeStyle = 'rgba(248, 250, 252, 0.2)';
+  ctxStory.lineWidth = 1;
+  for (let y = 100; y <= 240; y += 35) {
+    ctxStory.beginPath();
+    ctxStory.moveTo(470, y);
+    ctxStory.lineTo(725, y);
+    ctxStory.stroke();
+    
+    ctxStory.fillStyle = 'rgba(248, 250, 252, 0.4)';
+    ctxStory.beginPath();
+    ctxStory.moveTo(600, y - 4);
+    ctxStory.lineTo(608, y);
+    ctxStory.lineTo(600, y + 4);
+    ctxStory.fill();
+  }
+
+  // Animasi Muatan Positif (+)
+  if (isPosMoving) {
+    posChargeX += 3;
+    if (posChargeX > 710) {
+      posChargeX = 710;
+      isPosMoving = false;
+    }
+  }
+  ctxStory.fillStyle = '#ef4444';
+  ctxStory.beginPath();
+  ctxStory.arc(posChargeX, 120, 12, 0, Math.PI * 2);
+  ctxStory.fill();
+  ctxStory.fillStyle = '#ffffff';
+  ctxStory.font = 'bold 14px sans-serif';
+  ctxStory.fillText("+", posChargeX - 4, 125);
+
+  // Animasi Muatan Negatif (-)
+  if (isNegMoving) {
+    negChargeX -= 3;
+    if (negChargeX < 470) {
+      negChargeX = 470;
+      isNegMoving = false;
+    }
+  }
+  ctxStory.fillStyle = '#3b82f6';
+  ctxStory.beginPath();
+  ctxStory.arc(negChargeX, 200, 12, 0, Math.PI * 2);
+  ctxStory.fill();
+  ctxStory.fillStyle = '#ffffff';
+  ctxStory.font = 'bold 16px sans-serif';
+  ctxStory.fillText("-", negChargeX - 3, 205);
+
+  requestAnimationFrame(drawStoryCanvas);
+}
+
+// Start Story Animation
+drawStoryCanvas();
 </script>
 </body>
 </html>
